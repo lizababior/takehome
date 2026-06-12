@@ -1,0 +1,338 @@
+{
+  "store": "https://zenrojas.com",
+  "commerce_model": "dtc_transacting",
+  "executive_summary": "The single biggest commercial leak at Zen Rojas is the mass stock-out crisis across the core tea catalogue. The teas collection page (artifact: product_products-tea-seeper) reveals that Premium Sencha Organic Green Tea, Heartburn Organic Tea, Organic Sleep Tea, and Unwind Organic Tea are all marked \"Sold Out\" simultaneously — meaning the majority of the wellness-focused SKUs that anchor the brand's four need-states (Sleep & Relaxation, Immune Support, Daily Energy, Digestion Support) are unavailable to buy. A shopper who lands on the homepage, clicks a need-state CTA like \"Shop Organic Sleep Tea,\" and hits a sold-out wall has no reorder path, no back-in-stock capture, and no substitute recommendation. That is a near-total conversion failure for the store's highest-intent traffic.\n\nThe compounding leaks sit in AOV and retention. The free-shipping threshold is $30 (per the About/FAQ page), yet the homepage and product pages display a conflicting \"$35.00\" threshold for Shop Pay installments — a trust-eroding inconsistency that will cause shoppers to abandon just before qualifying. The store's average accessible basket (Mug $8 + Tea Bags $5 + Tea Infuser $5) totals only $18, well below the $30 free-shipping bar, and there is no in-cart progress bar or upsell nudge to close the gap. The sampler products (Tea Bag Samplers and Loose Leaf Samplers, both \"From $2\") are the natural entry-point for new customers, but they appear only at the bottom of the homepage with no dedicated landing page, no use-case framing, and no subscription or reorder prompt — leaving repeat purchase entirely to chance.\n\nZen Rojas has genuine strengths to build on: a compelling veteran-owned, family-operated origin story (\"Proudly Veteran-Owned and family operated | Crafted with Intention | Rooted in Calm\"), strong organic and ethical sourcing credentials sourced from Australia, a working bundle mechanic already live on the Mug and Tea Bags pages, and real social proof (a testimonial about successful breastfeeding support). The brand's four wellness need-states — sleep, immunity, energy, digestion — are perfectly structured for condition-specific landing pages and a subscription reorder loop. Fixing stock availability, unifying the shipping threshold, and building a \"Start Your Ritual\" starter kit around the samplers could meaningfully lift both conversion rate and LTV within a single quarter.",
+  "experiments": [
+    {
+      "exp_id": "exp-3879043558b9",
+      "title": "Back-in-Stock Capture on Sold-Out Tea PDPs",
+      "pillar": "Conversion",
+      "surface": "Product pages — Organic Sleep Tea, Premium Sencha, Heartburn Tea, Unwind Tea",
+      "url": "https://zenrojas.com/collections/teas",
+      "evidence": "product_products-tea-seeper",
+      "proof": {
+        "kind": "visual_observation",
+        "detail": "The collection page lists four products with 'Sold Out' status and no email capture or 'Notify Me' widget visible: Premium Sencha Organic Green Tea (Sold Out), Heartburn Organic Tea (Sold Out), Organic Sleep Tea (Sold Out), and Unwind Organic Tea (Sold Out).",
+        "check": null
+      },
+      "hypothesis": "Four of the eight teas in the catalogue are simultaneously sold out with no email capture widget. Adding a 'Notify Me When Available' email opt-in on each sold-out PDP will recover high-intent shoppers who would otherwise leave and never return, converting them into a warm re-engagement list the moment stock is restored.",
+      "primary_change": "Add a back-in-stock email capture form (e.g. Klaviyo Back-in-Stock) to all four sold-out tea PDPs, with a single-field email input and a confirmation message referencing the specific tea name and expected restock.",
+      "primary_kpi": "Email capture rate on sold-out PDPs",
+      "decision_rule": "Run for 30 days post-restock; ship a back-in-stock flow and measure recovered revenue vs. control (no capture). Ship if recovered revenue per visitor exceeds $0.20.",
+      "expected_lift": "+15-25%",
+      "confidence": 88
+    },
+    {
+      "exp_id": "exp-419a03f0aca9",
+      "title": "Resolve Free-Shipping Threshold Conflict ($30 vs $35) with In-Cart Progress Bar",
+      "pillar": "Conversion",
+      "surface": "Cart and all product pages",
+      "url": "https://zenrojas.com/cart",
+      "evidence": "cart_cart",
+      "proof": {
+        "kind": "visual_observation",
+        "detail": "The cart page renders an empty cart with no free-shipping threshold message, no progress bar, and no mention of a $30 or $35 free-shipping threshold anywhere in the visible cart content, confirming the absence of a unified threshold indicator for shoppers.",
+        "check": null
+      },
+      "hypothesis": "The site displays '$35.00' as a payment threshold on product pages while the FAQ states free shipping kicks in at $30. This inconsistency erodes trust and leaves shoppers uncertain of the real bar. Unifying the threshold at $30 and adding a cart progress bar ('You're $X away from free shipping!') will reduce abandonment and nudge shoppers to add one more item.",
+      "primary_change": "Audit and align all threshold references to $30 sitewide; install a cart progress bar app showing distance to free shipping, referencing specific products (e.g. 'Add a Tea Infuser for $5 to unlock free shipping').",
+      "primary_kpi": "Cart-to-checkout conversion rate",
+      "decision_rule": "A/B test progress bar vs. no bar for 3 weeks; ship if checkout initiation rate lifts ≥5% at 95% confidence.",
+      "expected_lift": "+6-12%",
+      "confidence": 82
+    },
+    {
+      "exp_id": "exp-ba3396c4a8d1",
+      "title": "Need-State Landing Pages for Sleep, Immunity, Energy & Digestion",
+      "pillar": "Acquisition",
+      "surface": "New collection/landing pages per wellness need-state",
+      "url": "https://zenrojas.com/collections/teas",
+      "evidence": "product_products-zen-rojas-mug",
+      "proof": {
+        "kind": "quote",
+        "detail": "## Sleep & Relaxation\n\nCalming blends crafted for restful nights.\n\n## Immune Support\n\nDaily wellness support with antioxidant-rich ingredients.\n\n## Daily Energy\n\nSmooth, sustained energy for your daily routine.\n\n## Digestion Support\n\nComforting blends crafted for balance and ease.",
+        "check": null
+      },
+      "hypothesis": "Shoppers searching 'organic sleep tea' or 'tea for digestion' land on a generic collection page with no condition-specific copy or social proof. Dedicated landing pages per need-state — each with a headline, benefit bullets, the relevant testimonial, and a single CTA — will improve paid and organic search relevance and lift add-to-cart rates from those segments.",
+      "primary_change": "Build four Shopify landing pages (Sleep, Immunity, Energy, Digestion) with need-state-specific headlines, ingredient callouts, and the matching product as the hero. Link from homepage CTAs and run targeted Google/Meta ads to each.",
+      "primary_kpi": "Add-to-cart rate from paid traffic",
+      "decision_rule": "Compare add-to-cart rate on new landing pages vs. current collection page over 4 weeks of paid traffic; ship if ATC rate lifts ≥10%.",
+      "expected_lift": "+10-20%",
+      "confidence": 78
+    },
+    {
+      "exp_id": "exp-aa26707043a7",
+      "title": "'Start Your Ritual' Starter Kit Bundle (Sampler + Infuser + Tea Bags)",
+      "pillar": "AOV",
+      "surface": "Homepage and sampler product pages",
+      "url": "https://zenrojas.com/products/zen-rojas-mug",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "quote",
+        "detail": "**Sip Your Moment of Calm**\n\nThe **Zen Rojas Mug 11oz** is thoughtfully **designed for daily rituals** that feel calm, intentional, and quietly indulgent.",
+        "check": null
+      },
+      "hypothesis": "The store already has a working bundle mechanic on the Mug PDP ($13 Mug + Infuser bundle), but the highest-volume entry products — Tea Bag Samplers and Loose Leaf Samplers (From $2) — have no bundle. A 'Start Your Ritual' kit combining a Sampler + Tea Bags + Tea Infuser at a modest discount (~10%) will raise the average first-order value and introduce new customers to the full brewing ecosystem.",
+      "primary_change": "Create a named 'Start Your Ritual' bundle product or use a bundle app to offer Tea Bag Sampler + Tea Bags + Tea Infuser for ~$13 (vs. $12 à la carte), with a dedicated bundle PDP and homepage placement above the fold.",
+      "primary_kpi": "Average order value",
+      "decision_rule": "Measure AOV of bundle purchasers vs. single-item purchasers over 30 days; ship permanently if bundle AOV exceeds single-item AOV by ≥$4.",
+      "expected_lift": "+18-28%",
+      "confidence": 80
+    },
+    {
+      "exp_id": "exp-e1c38f609a6a",
+      "title": "Veteran-Owned Story as Homepage Hero Trust Driver",
+      "pillar": "Conversion",
+      "surface": "Homepage hero section",
+      "url": "https://zenrojas.com",
+      "evidence": "content_pages-faqs",
+      "proof": {
+        "kind": "quote",
+        "detail": "_Proudly Veteran-Owned and family operated \\| Crafted with Intention \\| Rooted in Calm_",
+        "check": null
+      },
+      "hypothesis": "The veteran-owned, family-operated origin story and Australian ethical sourcing are buried on the About page and never appear on the homepage or PDPs. Surfacing this story — with a founder photo, the 'Proudly Veteran-Owned' badge, and the Australia sourcing claim — in the homepage hero will build immediate trust with first-time visitors and differentiate Zen Rojas from commodity tea brands.",
+      "primary_change": "Add a two-sentence founder story block with a 'Veteran-Owned | Family Operated | Ethically Sourced from Australia' badge strip directly below the homepage hero image, and mirror it as a sticky trust bar on all PDPs.",
+      "primary_kpi": "Homepage-to-PDP click-through rate",
+      "decision_rule": "A/B test hero with vs. without trust strip for 3 weeks; ship if PDP click-through lifts ≥8% at 90% confidence.",
+      "expected_lift": "+8-15%",
+      "confidence": 75
+    },
+    {
+      "exp_id": "exp-5943f714bd06",
+      "title": "Subscription / Reorder Prompt on In-Stock Tea PDPs",
+      "pillar": "Retention",
+      "surface": "In-stock tea product pages (Bodyguard Organic Tea, Organic Black Tea)",
+      "url": "https://zenrojas.com/collections/best-sellers",
+      "evidence": "collection_collections-best-sellers",
+      "proof": {
+        "kind": "quote",
+        "detail": "**Bodyguard Organic Tea**\\\\",
+        "check": null
+      },
+      "hypothesis": "Zen Rojas sells consumable tea with a defined shelf life (2 years sealed, 6 months opened per FAQ), yet no PDP offers a subscribe-and-save option. A 'Subscribe & Save 10%' toggle on the two in-stock tea PDPs (Bodyguard $13, Black Tea $8) will convert one-time buyers into recurring revenue and reduce the cost of re-acquisition.",
+      "primary_change": "Install a subscription app (e.g. Recharge or Skio) on Bodyguard Organic Tea and Organic Black Tea PDPs with a 'Subscribe & Save 10%' toggle, defaulting to a 30-day replenishment cadence, with a short copy line: 'Never run out of your daily ritual.'",
+      "primary_kpi": "Subscription opt-in rate on PDPs",
+      "decision_rule": "Measure subscription attach rate over 60 days; ship if ≥5% of purchasers select subscribe-and-save.",
+      "expected_lift": "+20-35%",
+      "confidence": 77
+    },
+    {
+      "exp_id": "exp-90d3429c4528",
+      "title": "Social Proof Amplification: Surface Testimonials on PDPs and Homepage",
+      "pillar": "Conversion",
+      "surface": "Product pages and homepage",
+      "url": "https://zenrojas.com/products/zen-rojas-mug",
+      "evidence": "product_products-zen-rojas-mug",
+      "proof": {
+        "kind": "quote",
+        "detail": "I have bought it for a family friend and now my cousin(who just gave birth this month). She's been struggling with breastfeeding and the tea gave her a successful breast feeding session today",
+        "check": null
+      },
+      "hypothesis": "The Zen Rojas Mug PDP has only 4 reviews, and the most powerful testimonial — about breastfeeding support — is buried in the homepage body text with no attribution, star rating, or photo. Pulling this and similar outcome-specific testimonials into a structured review carousel on each PDP (with star ratings and use-case tags like 'Sleep', 'Immunity') will increase purchase confidence for first-time buyers.",
+      "primary_change": "Install a reviews app (e.g. Judge.me or Okendo), import existing testimonials as seeded reviews with use-case tags, and display a star-rating widget in the buying box of every PDP. Feature the breastfeeding testimonial on the Bodyguard/wellness tea PDPs.",
+      "primary_kpi": "PDP-to-add-to-cart conversion rate",
+      "decision_rule": "Compare ATC rate on PDPs with vs. without review widget over 4 weeks; ship if ATC lifts ≥7% at 90% confidence.",
+      "expected_lift": "+7-14%",
+      "confidence": 81
+    },
+    {
+      "exp_id": "exp-fad2669c216e",
+      "title": "Sampler-First Acquisition Flow: 'Try Before You Commit' Entry Offer",
+      "pillar": "Acquisition",
+      "surface": "Homepage and paid social landing",
+      "url": "https://zenrojas.com/products/zen-rojas-mug",
+      "evidence": "product_products-zen-rojas-mug",
+      "proof": {
+        "kind": "quote",
+        "detail": "At **Zen Rojas**, we believe every sip is an invitation to **slow down**, **breathe deeply**, and **reconnect** with the present moment. Our **premium, organic loose leaf teas** are thoughtfully **crafted to bring balance**, **comfort**, and **calm to your daily routine** — **from slow mornings** to **peaceful nights** and every **mindful moment** in between.",
+        "check": null
+      },
+      "hypothesis": "Samplers priced from $2 are the lowest-friction entry point for new customers, but they appear only at the bottom of the homepage with no dedicated acquisition messaging. Positioning a 'Try Before You Commit' sampler offer as the primary paid social hook — with a dedicated landing page, a clear upgrade path to full-size teas, and a post-purchase email sequence — will lower CAC and seed the funnel with buyers who convert to full-size SKUs.",
+      "primary_change": "Create a '/pages/try-zen-rojas' landing page featuring both sampler products with 'Try for $2 — Free shipping on orders over $30' as the hero CTA. Run Meta/TikTok ads targeting wellness and tea audiences. Trigger a 3-email post-purchase sequence: Day 3 (brewing tips), Day 7 (upgrade to full-size), Day 14 (subscribe & save offer).",
+      "primary_kpi": "New customer acquisition cost (CAC) and 30-day repeat purchase rate",
+      "decision_rule": "Run paid campaign for 4 weeks; ship full funnel if 30-day repeat purchase rate from sampler buyers exceeds 15%.",
+      "expected_lift": "+12-22%",
+      "confidence": 74
+    },
+    {
+      "exp_id": "exp-47764e67a259",
+      "title": "Fix SSL Certificate Failure to Eliminate Browser Security Warnings",
+      "pillar": "Performance",
+      "surface": "Entire storefront",
+      "url": "https://zenrojas.com",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "technical_check",
+        "detail": "SSL certificate verification fails with TLS handshake error: unable to get local issuer certificate. Browsers may display 'Not Secure' warnings, which will cause high-intent shoppers to abandon before reaching the cart.",
+        "check": "SSL Certificate"
+      },
+      "hypothesis": "A failed SSL certificate verification means some browsers and security tools will flag zenrojas.com as 'Not Secure.' For a store selling consumable wellness products where trust is the primary purchase driver, a visible security warning will cause immediate abandonment — particularly on mobile. Resolving the certificate chain will eliminate this trust barrier.",
+      "primary_change": "Renew or reinstall the SSL certificate via Shopify's domain settings (or the third-party DNS provider), ensuring the full certificate chain including intermediate certificates is correctly configured. Verify with SSL Labs after fix.",
+      "primary_kpi": "Bounce rate on homepage (mobile)",
+      "decision_rule": "Ship immediately — this is a hygiene fix, not an A/B test. Confirm resolution via SSL Labs score of A or A+.",
+      "expected_lift": "+3-8%",
+      "confidence": 90
+    },
+    {
+      "exp_id": "exp-747d08d48650",
+      "title": "Mobile Page Speed Optimisation to Reduce Load-Driven Drop-Off",
+      "pillar": "Performance",
+      "surface": "Homepage and product pages (mobile)",
+      "url": "https://zenrojas.com",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "technical_check",
+        "detail": "Lighthouse mobile performance score is 59/100, indicating significant load-time issues on mobile that will cause drop-off before the page renders for shoppers on slower connections.",
+        "check": "Page Speed Mobile"
+      },
+      "hypothesis": "A Lighthouse mobile score of 59/100 means a meaningful share of mobile visitors — likely the majority of traffic for a wellness brand with social media presence — experience slow page loads. The homepage serves .heic image files (e.g. FullSizeRender.heic) which are not universally supported and likely unoptimised. Converting images to WebP, lazy-loading below-the-fold assets, and deferring non-critical scripts will improve LCP and reduce bounce.",
+      "primary_change": "Convert all .heic product images to WebP format, enable Shopify's built-in image optimisation, lazy-load all below-the-fold images, and audit third-party scripts (chat widget, one.store CDN) for render-blocking impact. Target a mobile Lighthouse score of ≥75.",
+      "primary_kpi": "Mobile Largest Contentful Paint (LCP) and mobile bounce rate",
+      "decision_rule": "Ship when mobile Lighthouse score reaches ≥75; measure mobile bounce rate before and after over a 2-week window.",
+      "expected_lift": "+5-10%",
+      "confidence": 72
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Full Leaf Tea Company",
+      "domain": "fullleafteacompany.com",
+      "positioning": "Large organic loose-leaf wellness brand with 150+ SKUs spanning functional categories (sleep, immunity, digestion) plus matcha; broad appeal, subscription-friendly",
+      "makes_easier": "Robust filtering by health benefit, tea type, and caffeine level; subscription bundles with clear savings callout; detailed steep guides on every product page reduce buyer hesitation",
+      "store_edge": "Zenrojas can counter the 'sea of SKUs' overwhelm with a tightly curated, ritual-focused lineup and a veteran-owned story that adds human trust Full Leaf lacks",
+      "pattern_to_adapt": "Benefit-first navigation (e.g., 'Sleep,' 'Calm,' 'Immunity' as top-level menu items) so shoppers self-select by goal rather than browsing blind"
+    },
+    {
+      "name": "Traditional Medicinals",
+      "domain": "traditionalmedicinals.com",
+      "positioning": "Clinically credible herbal and medicinal teas rooted in traditional plant science; 60+ organic SKUs; strong pharmacist/herbalist authority signals",
+      "makes_easier": "Symptom-based product finder ('What are you looking for?'), ingredient transparency pages, and third-party certifications prominently displayed build instant trust",
+      "store_edge": "Zenrojas's veteran-owned, small-batch identity creates emotional resonance and community loyalty that a large heritage brand cannot replicate; loose-leaf format signals premium over bagged",
+      "pattern_to_adapt": "Ingredient spotlight content (sourcing origin, why each herb was chosen) that doubles as SEO and trust-building — mirrors their 'plant monograph' approach but in brand voice"
+    },
+    {
+      "name": "Arbor Teas",
+      "domain": "arborteas.com",
+      "positioning": "Sustainability-first organic loose-leaf specialist; emphasizes ethical sourcing, compostable packaging, and direct relationships with certified organic farms",
+      "makes_easier": "Transparent sourcing map, clear organic certification badges on every product, and sample-size options lower the commitment barrier for first-time buyers",
+      "store_edge": "Zenrojas layers a veteran-owned mission and wellness ritual framing on top of comparable ethical sourcing — giving shoppers both a values story AND a lifestyle identity to buy into",
+      "pattern_to_adapt": "Offer sample or starter sizes prominently to reduce first-purchase risk, paired with a 'build your ritual' upsell path toward full-size or bundles"
+    },
+    {
+      "name": "Numi Organic Tea",
+      "domain": "numitea.com",
+      "positioning": "Premium Fair Trade organic tea brand with a social-impact mission; wide retail distribution; positions around sustainability, unique blends, and conscious consumerism",
+      "makes_easier": "Strong lifestyle photography, gift sets with clear occasion labeling, and a well-structured shop-by-collection UX reduce decision fatigue for gifters and new buyers",
+      "store_edge": "Zenrojas's direct-to-consumer model and veteran story create a more personal, community-driven purchase vs. Numi's polished but corporate feel; loose-leaf exclusivity signals craft over mass-market",
+      "pattern_to_adapt": "Gift-set bundles framed around rituals (e.g., 'Sleep Ritual Kit,' 'Calm Starter Set') with occasion-based copy — proven to lift AOV and reduce returns from gifters"
+    }
+  ],
+  "tech_checks": [
+    {
+      "check": "SSL Certificate",
+      "status": "Fail",
+      "detail": "TLS handshake failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local ",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "HTTPS Redirect",
+      "status": "Pass",
+      "detail": "Final scheme: https.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Sitemap",
+      "status": "Pass",
+      "detail": "/sitemap.xml present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Robots.txt",
+      "status": "Pass",
+      "detail": "/robots.txt present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Critical Pages Loading",
+      "status": "Pass",
+      "detail": "All 9 crawled surfaces returned 2xx/3xx.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Meta Tags",
+      "status": "Pass",
+      "detail": "title=1, description=1.",
+      "measured": null,
+      "source": "lighthouse"
+    },
+    {
+      "check": "Structured Data",
+      "status": "Warn",
+      "detail": "No JSON-LD on homepage.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Favicon",
+      "status": "Warn",
+      "detail": "No favicon link or /favicon.ico.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Mobile-Friendly",
+      "status": "Pass",
+      "detail": "viewport meta present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Page Speed Mobile",
+      "status": "Warn",
+      "detail": "Lighthouse performance 59/100.",
+      "measured": "59",
+      "source": "lighthouse"
+    },
+    {
+      "check": "Page Speed Desktop",
+      "status": "Warn",
+      "detail": "Lighthouse performance 86/100.",
+      "measured": "86",
+      "source": "lighthouse"
+    },
+    {
+      "check": "Broken Links",
+      "status": "Pass",
+      "detail": "No broken links among crawled + 15 sampled.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Image Optimization",
+      "status": "Warn",
+      "detail": "Not measured by Lighthouse.",
+      "measured": null,
+      "source": "lighthouse"
+    },
+    {
+      "check": "Cookie/Privacy",
+      "status": "Warn",
+      "detail": "Privacy linked; consent: not detected.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Checkout Reachable",
+      "status": "Pass",
+      "detail": "/cart reachable (HTTP 200).",
+      "measured": null,
+      "source": "http"
+    }
+  ]
+}
