@@ -2,57 +2,26 @@ from __future__ import annotations
 
 import json
 import os
+import re
 from pathlib import Path
 
 from dotenv import load_dotenv
+from pydantic import ValidationError
 
-from grounding import facts_to_text, snap_quotes
+from grounding import snap_quotes
+from harness.evidence import build_evidence_pack
 from llm import llm_structured
 from schemas import CommerceModel, Experiment, Pillar
 
 load_dotenv()
 RUNS = Path("runs")
 PROMPT = Path("harness/prompts/reason.md")
+WRITING = Path("harness/prompts/writing.md")
 
 PILLARS = [p.value for p in Pillar]
 MODELS = [m.value for m in CommerceModel]
 PROOF_KINDS = ["quote", "visual_observation", "technical_check"]
-
-
-def _evidence_pack(slug: str, cap: int = 300) -> tuple[str, str, list[str], dict[str, str]]:
-    manifest = json.loads((RUNS / slug / "manifest.json").read_text())
-    blocks = []
-    index = {}
-    for a in manifest:
-        path = a.get("markdown_path")
-        full = Path(path).read_text() if path and Path(path).exists() else ""
-        facts = {
-            k: v for k, v in (a.get("extracted_facts") or {}).items() if v not in (None, [], False)
-        }
-        index[a["artifact_id"]] = full + "\n" + facts_to_text(facts)
-        md = " ".join(full.split()[:cap]) or "(empty)"
-        blocks.append(
-            f"## artifact_id: {a['artifact_id']}  [{a['role']}] {a['url']}\n"
-            f"http_status: {a.get('status_code')}\n"
-            f"screenshot_path: {a.get('screenshot_path')}\n"
-            f"extracted_facts: {json.dumps(facts)}\n"
-            f"content: {md}"
-        )
-    pack = "\n\n".join(blocks)
-
-    tech_path = RUNS / slug / "tech_checks.json"
-    if tech_path.exists():
-        findings = [
-            f"- {r['check']}: {r['status']} ({r['detail']})"
-            for r in json.loads(tech_path.read_text())
-            if r["status"] in ("Warn", "Fail", "Unmeasured")
-        ]
-        if findings:
-            pack += "\n\n## technical-check findings\n" + "\n".join(findings)
-
-    store = manifest[0]["url"] if manifest else slug
-    artifact_ids = [a["artifact_id"] for a in manifest]
-    return store, pack, artifact_ids, index
+LIFT = re.compile(r"[+-]?\d+(-\d+)?%")
 
 
 def _schema(artifact_ids: list[str]) -> dict:
@@ -109,15 +78,28 @@ def _schema(artifact_ids: list[str]) -> dict:
     }
 
 
+def _experiments(raw: list[dict]) -> list[Experiment]:
+    out = []
+    for e in raw:
+        m = LIFT.search(str(e.get("expected_lift", "")))
+        if m:
+            e["expected_lift"] = m.group(0)  # extract the % range from any trailing prose
+        try:
+            out.append(Experiment(**e))
+        except ValidationError:
+            continue  # drop a malformed experiment; the structural gate flags the gap for repair
+    return out
+
+
 def reason(slug: str) -> dict:
-    store, pack, artifact_ids, index = _evidence_pack(slug)
+    store, pack, artifact_ids, index = build_evidence_pack(slug)
     data = llm_structured(
-        PROMPT.read_text(),
+        PROMPT.read_text() + "\n\n" + WRITING.read_text(),
         f"Store: {store}\n\nEVIDENCE PACK:\n{pack}",
         _schema(artifact_ids),
         model=os.environ.get("REASON_MODEL"),
     )
-    data["experiments"] = [Experiment(**e) for e in data["experiments"]]
+    data["experiments"] = _experiments(data["experiments"])
     snap_quotes(data["experiments"], index)
     serialized = {**data, "experiments": [e.model_dump(mode="json") for e in data["experiments"]]}
     (RUNS / slug / "reasoning.json").write_text(json.dumps(serialized, indent=2))
