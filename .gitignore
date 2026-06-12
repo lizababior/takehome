@@ -4,3 +4,5 @@ __pycache__/
 .env
 .firecrawl/
 runs/
+target_report.md
+.DS_Store
