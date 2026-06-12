@@ -34,8 +34,11 @@ Each experiment has:
 
 ## Output
 Return strict JSON:
-`{"commerce_model":"...","executive_summary":"2-3 short paragraphs","experiments":[ ...10... ]}`
+`{"commerce_model":"...","executive_summary":"...","experiments":[ ...10... ]}`
 
 The executive summary is the highest-level read on what is costing the store sales right now.
-Write tight, concrete, executive prose: lead with the single biggest leak, tie every claim to a
-cited artifact, and avoid generic CRO filler.
+Write **2 to 3 full paragraphs** (each 3 or more sentences), separated by blank lines:
+1. the single biggest leak and why it costs sales,
+2. the compounding or secondary leaks,
+3. the store's strengths and the biggest upside.
+Tight, concrete, executive prose. Tie every claim to a cited artifact. No generic CRO filler.

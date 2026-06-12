@@ -9,12 +9,7 @@ RUNS = Path("runs")
 OUT = Path("sample_output")
 
 
-def _store_url(slug: str) -> str:
-    manifest = json.loads((RUNS / slug / "manifest.json").read_text())
-    return manifest[0]["url"] if manifest else slug
-
-
-def render(r: AuditReport) -> str:
+def render(r: AuditReport, artifacts: dict) -> str:
     lines = [
         f"# Qosmic audit: {r.store}",
         "",
@@ -27,28 +22,37 @@ def render(r: AuditReport) -> str:
         "## Proposed experiments",
         "",
     ]
-    for i, e in enumerate(r.experiments, 1):
-        proof = f"{e.proof.kind}: {e.proof.detail}" + (
-            f" (check: {e.proof.check})" if e.proof.check else ""
-        )
+    for e in r.experiments:
+        art = artifacts.get(e.evidence, {})
+        evidence = art.get("screenshot_path") or art.get("url") or e.evidence
         lines += [
-            f"### {i}. {e.title}  `{e.exp_id}`",
-            f"- **Pillar:** {e.pillar.value}",
-            f"- **Surface:** {e.surface} ({e.url})",
-            f"- **Evidence:** `{e.evidence}`",
-            f"- **Proof:** {proof}",
-            f"- **Hypothesis:** {e.hypothesis}",
-            f"- **Primary change:** {e.primary_change}",
-            f"- **Primary KPI:** {e.primary_kpi}",
-            f"- **Decision rule:** {e.decision_rule}",
-            f"- **Expected lift:** {e.expected_lift}  **Confidence:** {e.confidence}%",
+            f"### {e.exp_id} - {e.title}",
+            "",
+            f"**Pillar:** {e.pillar.value}",
+            f"**Affected surface:** {e.surface}",
+            f"**URL:** {e.url}",
+            f"**Evidence:** `{evidence}`",
+            f"**Hypothesis:** {e.hypothesis}",
+            f"**Primary change:** {e.primary_change}",
+            f"**Primary KPI:** {e.primary_kpi}",
+            f"**Decision rule:** {e.decision_rule}",
+            f"**Expected lift:** {e.expected_lift}",
+            f"**Confidence:** {e.confidence}%",
             "",
         ]
+    headers = [
+        "Competitor",
+        "Domain",
+        "Positioning",
+        "What they make easier",
+        "Store edge",
+        "Pattern to adapt",
+    ]
     lines += [
         "## Competitor analysis",
         "",
-        "| Competitor | Domain | Positioning | Makes easier | Store edge | Pattern to adapt |",
-        "|---|---|---|---|---|---|",
+        "| " + " | ".join(headers) + " |",
+        "|" + "---|" * len(headers),
     ]
     for c in r.competitors:
         cols = [c.name, c.domain, c.positioning, c.makes_easier, c.store_edge, c.pattern_to_adapt]
@@ -61,11 +65,17 @@ def render(r: AuditReport) -> str:
 
 def assemble(slug: str) -> tuple[AuditReport, list[str]]:
     run = RUNS / slug
+    manifest = json.loads((run / "manifest.json").read_text())
+    store = manifest[0]["url"] if manifest else slug
+    artifacts = {
+        a["artifact_id"]: {"screenshot_path": a.get("screenshot_path"), "url": a.get("url")}
+        for a in manifest
+    }
     reasoning = json.loads((run / "reasoning.json").read_text())
     competitors = json.loads((run / "competitors.json").read_text())
     tech = json.loads((run / "tech_checks.json").read_text())
     report = AuditReport(
-        store=_store_url(slug),
+        store=store,
         commerce_model=reasoning["commerce_model"],
         executive_summary=reasoning["executive_summary"],
         experiments=[Experiment(**e) for e in reasoning["experiments"]],
@@ -75,7 +85,7 @@ def assemble(slug: str) -> tuple[AuditReport, list[str]]:
     violations = structural_violations(report)
     OUT.mkdir(exist_ok=True)
     (OUT / f"{slug}_audit.json").write_text(report.model_dump_json(indent=2))
-    (OUT / f"{slug}_audit.md").write_text(render(report))
+    (OUT / f"{slug}_audit.md").write_text(render(report, artifacts))
     return report, violations
 
 
