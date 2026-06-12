@@ -1,0 +1,330 @@
+{
+  "store": "https://gingerpeople.com",
+  "commerce_model": "retailer_routed",
+  "executive_summary": "The single biggest commercial leak on gingerpeople.com is the fundamental mismatch between the site's apparent DTC signals and its actual retailer-routed model. The FAQ explicitly states \"We do not sell our products directly to consumers,\" yet the homepage, collection pages, and product pages all display \"Add to Cart\" buttons and the site hosts a /cart URL — which returns a 404 error (\"Oops. Captain, we're lost.\"). Any shopper who clicks \"Add to Cart\" hits a dead end, destroying trust at the highest-intent moment and likely costing the brand a meaningful share of the traffic it has already paid to acquire.\n\nThe secondary leaks compound this core problem. The homepage hero carousel promotes a \"Gift of Wellness\" ginger & turmeric gift set with a \"Shop Now\" CTA that routes to Amazon rather than a branded experience, fragmenting the customer relationship and surrendering email capture. New products like GIN GINS® Mandarin Orange and Lemon Ginger Chews carry only 2 reviews each, while the flagship GIN GINS® Original has 86 — yet no \"bestseller\" or social-proof merchandising differentiates them on collection pages, which show no prices, no ratings, and no urgency signals. The \"Where to Buy\" page is powered entirely by a Destini product locator widget with no fallback content, meaning shoppers on slow connections or with JavaScript issues see a blank page and bounce.\n\nThe store's strengths are real: a broad, well-differentiated product catalogue spanning candy, juices, shots, and wellness lozenges; powerful testimonials (\"Life Saver,\" \"Life Changing Remedy,\" \"Saved My Life\") already on the site; and a credible \"WORLD'S #1 SELLING GINGER CANDY\" claim. The biggest upside is clarifying and optimising the buy path — either committing fully to retailer routing with a frictionless \"Find in Store / Buy Online\" experience, or standing up a true DTC cart — while layering in use-case landing pages (nausea/pregnancy, motion sickness, immunity) that convert the high-intent health traffic this brand naturally attracts.",
+  "experiments": [
+    {
+      "exp_id": "exp-26598aa07f7f",
+      "title": "Fix or remove the broken /cart page to eliminate the dead-end buy path",
+      "pillar": "Conversion",
+      "surface": "Cart page",
+      "url": "https://gingerpeople.com/cart",
+      "evidence": "cart_cart",
+      "proof": {
+        "kind": "quote",
+        "detail": "#### Stay where you are and we’ll send someone to find you.",
+        "check": null
+      },
+      "hypothesis": "Every shopper who clicks an 'Add to Cart' button currently lands on a 404 error page. Replacing this with either a functional cart (if DTC is intended) or an immediate redirect to the retailer-routing page will recover all lost purchase intent at the highest-conversion moment in the funnel.",
+      "primary_change": "Either restore a working cart and checkout flow, or redirect /cart to the 'Where to Buy' retailer locator page so no shopper hits a dead end.",
+      "primary_kpi": "Cart-to-purchase conversion rate",
+      "decision_rule": "If retailer referral click-through rate from the redirected page exceeds 15% within 30 days, keep the redirect; if a DTC cart is stood up, measure checkout completion rate vs. baseline.",
+      "expected_lift": "+20-40%",
+      "confidence": 95
+    },
+    {
+      "exp_id": "exp-527b667041ad",
+      "title": "Replace misleading 'Add to Cart' CTAs with 'Find in Store / Buy Online' retailer-routing buttons",
+      "pillar": "Conversion",
+      "surface": "All product pages and collection pages",
+      "url": "https://gingerpeople.com/products/gin-gins-original-ginger-chews/",
+      "evidence": "content_faqs",
+      "proof": {
+        "kind": "quote",
+        "detail": "Can I buy your products directly? We do not sell our products directly to consumers.",
+        "check": null
+      },
+      "hypothesis": "The FAQ confirms the brand does not sell DTC, yet every product page shows an 'Add to Cart' button that leads to a 404. Replacing these with clearly labelled 'Find in Store' and 'Buy on Amazon' buttons aligned to the actual commerce model will reduce bounce and increase retailer referral clicks.",
+      "primary_change": "Swap all 'Add to Cart' CTAs for a two-button buying box: 'Find in Store' (linking to the Destini locator) and 'Buy Online' (linking to Amazon or other etailers), consistent with the FAQ's stated model.",
+      "primary_kpi": "Retailer referral click-through rate",
+      "decision_rule": "Run for 4 weeks; declare winner if retailer referral CTR increases by ≥20% vs. current 'Add to Cart' click rate.",
+      "expected_lift": "+25-45%",
+      "confidence": 90
+    },
+    {
+      "exp_id": "exp-9a8453927522",
+      "title": "Build a 'Nausea & Morning Sickness' use-case landing page anchored by real customer testimonials",
+      "pillar": "Acquisition",
+      "surface": "New landing page",
+      "url": "https://gingerpeople.com/products/gin-gins-original-ginger-chews/",
+      "evidence": "product_products-turmeric-latte-mix",
+      "proof": {
+        "kind": "quote",
+        "detail": "I’m pregnant and these have been a life saver my whole pregnancy.",
+        "check": null
+      },
+      "hypothesis": "Pregnancy nausea and motion sickness are the highest-intent search queries for ginger candy. A dedicated landing page featuring the existing 'Life Saver' and 'Life Changing Remedy' testimonials, the GIN GINS® Original and Ginger Rescue® Lozenges, and a clear 'Find in Store' CTA will capture organic and paid search traffic that currently lands on generic product pages with no condition-specific messaging.",
+      "primary_change": "Create /ginger-for-nausea landing page featuring curated product recommendations (GIN GINS® Original, Ginger Rescue® Lozenges Extra Strength 800mg), the pregnancy testimonial, and a prominent retailer-routing CTA.",
+      "primary_kpi": "Organic sessions to landing page; retailer referral clicks",
+      "decision_rule": "If the page generates ≥500 organic sessions/month within 90 days and referral CTR exceeds 12%, expand to additional use-case pages (motion sickness, immunity).",
+      "expected_lift": "+15-25%",
+      "confidence": 78
+    },
+    {
+      "exp_id": "exp-92d2cf8a1b14",
+      "title": "Introduce a 'Ginger Wellness Starter Kit' bundle to lift AOV and simplify gifting",
+      "pillar": "AOV",
+      "surface": "Homepage and new bundle product page",
+      "url": "https://gingerpeople.com",
+      "evidence": "product_products-turmeric-latte-mix",
+      "proof": {
+        "kind": "quote",
+        "detail": "#### Try our ginger & turmeric gift set",
+        "check": null
+      },
+      "hypothesis": "The homepage already promotes a 'Gift of Wellness' ginger & turmeric gift set, but the CTA routes to Amazon (fragmenting the brand experience). Creating a branded Starter Kit page — combining GIN GINS® Original, Ginger Rescue® Lozenges, and Organic Ginger Juice — with a single 'Buy on Amazon' or 'Find in Store' CTA will capture gifting intent on-site and increase the average basket value per referred customer.",
+      "primary_change": "Build a /ginger-wellness-kit page featuring a curated 3-product bundle with a combined value callout, gift-occasion copy, and a direct Amazon bundle link or retailer locator CTA.",
+      "primary_kpi": "Average order value (via Amazon referral basket size) and bundle page conversion rate",
+      "decision_rule": "If bundle page drives ≥10% higher Amazon referral basket value vs. single-product referrals over 60 days, expand to seasonal gift sets.",
+      "expected_lift": "+12-20%",
+      "confidence": 72
+    },
+    {
+      "exp_id": "exp-f0bac18b8975",
+      "title": "Add social proof (star ratings and review counts) to collection page product cards",
+      "pillar": "Conversion",
+      "surface": "Ginger Candy collection page",
+      "url": "https://gingerpeople.com/product_category/ginger-candy",
+      "evidence": "product_products-ginger-juice",
+      "proof": {
+        "kind": "quote",
+        "detail": "GIN GINS® ORIGINAL GINGER CHEWS (86 reviews)",
+        "check": null
+      },
+      "hypothesis": "The GIN GINS® Original has 86 reviews and the Ginger Soother® Lemon & Honey has 16, but collection pages show no star ratings or review counts on product cards — making new SKUs like GIN GINS® Mandarin Orange (2 reviews) visually indistinguishable from proven bestsellers. Surfacing review counts on cards will direct shoppers toward high-confidence products and increase click-through to product pages.",
+      "primary_change": "Display star rating and review count on every product card in the Ginger Candy and Ginger Drinks collection pages.",
+      "primary_kpi": "Product page click-through rate from collection pages",
+      "decision_rule": "If CTR to top-reviewed products increases by ≥15% within 30 days, roll out to all collections.",
+      "expected_lift": "+10-18%",
+      "confidence": 80
+    },
+    {
+      "exp_id": "exp-1a9f0fdb864e",
+      "title": "Launch a 'Daily Ginger Routine' email/SMS reorder programme anchored to Ginger Juice shelf life",
+      "pillar": "Retention",
+      "surface": "Product page and post-purchase email",
+      "url": "https://gingerpeople.com/products/organic-ginger-juice/",
+      "evidence": "product_the-ginger-people-products",
+      "proof": {
+        "kind": "quote",
+        "detail": "Refrigerate after opening. Once opened, for freshest flavor, use within 2 months",
+        "check": null
+      },
+      "hypothesis": "Organic Ginger Juice has a defined 2-month post-open shelf life, creating a natural repurchase trigger. A post-purchase email sequence timed to 6 weeks after a retailer referral click (or Amazon purchase) — reminding customers to reorder before the bottle runs out — will drive repeat purchases and increase customer lifetime value.",
+      "primary_change": "Build a 6-week post-purchase email/SMS flow for Ginger Juice buyers with a 'Time to Reorder' message, a usage tip, and a direct 'Buy Again' link to Amazon or the store locator.",
+      "primary_kpi": "Repeat purchase rate within 90 days",
+      "decision_rule": "If repeat purchase rate among email recipients exceeds that of non-recipients by ≥10 percentage points at 90 days, expand to all consumable SKUs.",
+      "expected_lift": "+8-15%",
+      "confidence": 70
+    },
+    {
+      "exp_id": "exp-5e506a25ea90",
+      "title": "Add a 'Mix & Match 3-Pack' flavour sampler for GIN GINS® to increase units per transaction",
+      "pillar": "AOV",
+      "surface": "GIN GINS® collection and product pages",
+      "url": "https://gingerpeople.com/product_category/ginger-candy",
+      "evidence": "collection_product-category-ginger-drinks",
+      "proof": {
+        "kind": "quote",
+        "detail": "[GIN GINS® Mandarin Orange Ginger Chews](https://gingerpeople.com/products/gin-gins-mandarin-orange-ginger-chews/)",
+        "check": null
+      },
+      "hypothesis": "The GIN GINS® line spans 10+ flavours including new Mandarin Orange and Lemon SKUs with only 2 reviews each. A 'Mix & Match 3-Pack' sampler — letting shoppers choose any three flavours — lowers the trial barrier for new SKUs, increases units per order, and generates cross-flavour reviews. This is especially relevant for gifting and first-time buyers who are unsure which flavour to commit to.",
+      "primary_change": "Create a /gin-gins-sampler page with a 3-pack selector (any 3 flavours), priced at a slight discount vs. 3 individual bags, with an Amazon bundle or retailer CTA.",
+      "primary_kpi": "Average units per referred order",
+      "decision_rule": "If sampler page referral clicks result in ≥20% higher average basket size vs. single-flavour referrals over 45 days, expand to a 5-pack.",
+      "expected_lift": "+15-22%",
+      "confidence": 74
+    },
+    {
+      "exp_id": "exp-7bc7436b62ca",
+      "title": "Rebuild the 'Where to Buy' page with a no-JavaScript fallback and direct Amazon/retailer links",
+      "pillar": "Conversion",
+      "surface": "Where to Buy page",
+      "url": "https://gingerpeople.com/where-to-buy-the-ginger-people-products",
+      "evidence": "content_where-to-buy-the-ginger-people-products",
+      "proof": {
+        "kind": "quote",
+        "detail": "Loading... Powered byDestini TM Product Locators",
+        "check": null
+      },
+      "hypothesis": "The 'Where to Buy' page renders entirely via the Destini JavaScript widget with no fallback content. On slow mobile connections (Lighthouse mobile score: 33/100) or with JS blocked, shoppers see only a loading spinner and abandon. Adding static 'Buy on Amazon' and 'Find at Walmart / Whole Foods / Target' buttons above the widget will capture purchase intent regardless of widget load status.",
+      "primary_change": "Add a static section above the Destini widget with direct links to the top 3–5 online retailers (Amazon, Walmart, Thrive Market) and a 'Use the store locator below for local stores' label.",
+      "primary_kpi": "Retailer click-through rate from the Where to Buy page",
+      "decision_rule": "If static retailer link CTR exceeds 20% of page visitors within 30 days, make static links the primary CTA and demote the widget.",
+      "expected_lift": "+18-30%",
+      "confidence": 85
+    },
+    {
+      "exp_id": "exp-6c52b04901ba",
+      "title": "Create a 'Ginger for Immunity' seasonal landing page featuring Ginger Rescue® Shots and Turmeric products",
+      "pillar": "Acquisition",
+      "surface": "New seasonal landing page",
+      "url": "https://gingerpeople.com/products/ginger-rescue-ginger-shots-turmeric/",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "quote",
+        "detail": "Ginger Rescue® Ginger Shots – Turmeric – Immunity",
+        "check": null
+      },
+      "hypothesis": "The Ginger Rescue® Ginger Shots – Turmeric – Immunity and Fiji Turmeric Juice are positioned around immunity, a high-search-volume seasonal topic (cold/flu season, post-COVID wellness). A dedicated /ginger-immunity landing page combining these SKUs with the brand's 'NON-GMO | GLUTEN FREE | VEGAN | 10x more ginger than leading brands' trust signals will capture paid and organic immunity-search traffic that currently lands on generic product pages.",
+      "primary_change": "Build /ginger-immunity landing page featuring Ginger Rescue® Shots Turmeric, Fiji Turmeric Juice, and Organic Turmeric Juice with immunity-focused copy, trust badges, and a retailer-routing CTA.",
+      "primary_kpi": "Organic and paid search sessions; retailer referral CTR",
+      "decision_rule": "If page achieves ≥300 organic sessions/month within 60 days and referral CTR ≥10%, invest in paid search against immunity keywords.",
+      "expected_lift": "+12-20%",
+      "confidence": 72
+    },
+    {
+      "exp_id": "exp-69d02fc8137f",
+      "title": "Fix mobile page speed (Lighthouse 33/100) by deferring render-blocking resources on the homepage",
+      "pillar": "Performance",
+      "surface": "Homepage",
+      "url": "https://gingerpeople.com",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "technical_check",
+        "detail": "Lighthouse mobile performance score is 33/100, well below the 50 threshold, indicating significant render-blocking resources or unoptimised assets that slow first contentful paint on mobile devices — where the majority of health/wellness shoppers browse.",
+        "check": "Page Speed Mobile"
+      },
+      "hypothesis": "A Lighthouse mobile score of 33/100 means the homepage loads slowly on mobile, increasing bounce rate before shoppers ever see a product or CTA. Deferring non-critical JavaScript (including the Destini widget), lazy-loading below-the-fold product images, and serving next-gen image formats will materially improve Time to Interactive and reduce mobile bounce.",
+      "primary_change": "Defer non-critical JS (Destini locator, social widgets), lazy-load all product images below the fold, and convert hero images to WebP format.",
+      "primary_kpi": "Lighthouse mobile performance score; mobile bounce rate",
+      "decision_rule": "If mobile Lighthouse score reaches ≥60 within 4 weeks of changes, proceed to further image optimisation; monitor mobile bounce rate for ≥5% reduction.",
+      "expected_lift": "+8-14%",
+      "confidence": 82
+    }
+  ],
+  "competitors": [
+    {
+      "name": "Prince of Peace",
+      "domain": "https://princeofpeaceginger.com/",
+      "positioning": "Offers a variety of ginger products including candies and beverages, emphasizing convenience and flavor variety.",
+      "makes_easier": "Provides a wide range of ginger products in different formats for easy consumption.",
+      "store_edge": "Strong focus on flavor variety and convenient packaging.",
+      "pattern_to_adapt": "Consider expanding product formats and flavors to appeal to a broader audience."
+    },
+    {
+      "name": "Chimes Gourmet",
+      "domain": "https://chimesgourmet.com/",
+      "positioning": "Combines ginger with Ayurvedic ingredients for a health-focused candy experience.",
+      "makes_easier": "Offers ginger chews with added health benefits from Ayurvedic ingredients.",
+      "store_edge": "Unique selling proposition with the inclusion of Ayurvedic ingredients.",
+      "pattern_to_adapt": "Explore incorporating additional health benefits into products to differentiate from competitors."
+    },
+    {
+      "name": "Lovely Candy Co.",
+      "domain": "https://lovelycandystore.com/",
+      "positioning": "Focuses on natural, non-GMO, and gluten-free ginger chews with a simple ingredient list.",
+      "makes_easier": "Provides a clean-label option for health-conscious consumers.",
+      "store_edge": "Emphasizes natural ingredients and dietary considerations.",
+      "pattern_to_adapt": "Highlight natural and dietary-friendly aspects of products to attract health-conscious consumers."
+    }
+  ],
+  "tech_checks": [
+    {
+      "check": "SSL Certificate",
+      "status": "Pass",
+      "detail": "Valid certificate, TLS handshake succeeded.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "HTTPS Redirect",
+      "status": "Pass",
+      "detail": "Final scheme: https.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Sitemap",
+      "status": "Pass",
+      "detail": "/sitemap.xml present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Robots.txt",
+      "status": "Pass",
+      "detail": "/robots.txt present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Critical Pages Loading",
+      "status": "Fail",
+      "detail": "1 failed: cart 404.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Meta Tags",
+      "status": "Pass",
+      "detail": "title=1, description=1.",
+      "measured": null,
+      "source": "lighthouse"
+    },
+    {
+      "check": "Structured Data",
+      "status": "Pass",
+      "detail": "1 JSON-LD block(s).",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Favicon",
+      "status": "Pass",
+      "detail": "Favicon link present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Mobile-Friendly",
+      "status": "Pass",
+      "detail": "viewport meta present.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Page Speed Mobile",
+      "status": "Fail",
+      "detail": "Lighthouse performance 33/100.",
+      "measured": "33",
+      "source": "lighthouse"
+    },
+    {
+      "check": "Page Speed Desktop",
+      "status": "Warn",
+      "detail": "Lighthouse performance 60/100.",
+      "measured": "60",
+      "source": "lighthouse"
+    },
+    {
+      "check": "Broken Links",
+      "status": "Fail",
+      "detail": "1 broken: https://gingerpeople.com/cart (404).",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Image Optimization",
+      "status": "Warn",
+      "detail": "Not measured by Lighthouse.",
+      "measured": null,
+      "source": "lighthouse"
+    },
+    {
+      "check": "Cookie/Privacy",
+      "status": "Warn",
+      "detail": "Privacy linked; consent: not detected.",
+      "measured": null,
+      "source": "http"
+    },
+    {
+      "check": "Checkout Reachable",
+      "status": "Fail",
+      "detail": "/cart returned 404. Interpretation depends on commerce model.",
+      "measured": null,
+      "source": "http"
+    }
+  ]
+}

@@ -6,6 +6,7 @@ from harness.assemble import assemble
 from harness.competitors import build_competitors
 from harness.crawl import crawl_store, store_slug
 from harness.reason import reason
+from harness.repair import repair
 from harness.techchecks import run_tech_checks
 
 console = Console()
@@ -23,6 +24,8 @@ def run_audit(url: str) -> str:
     build_competitors(slug)
     console.rule(f"[bold]{slug}[/bold]  reason")
     reason(slug)
+    console.rule(f"[bold]{slug}[/bold]  repair")
+    repair(slug)
     console.rule(f"[bold]{slug}[/bold]  assemble")
     report, violations = assemble(slug)
 

@@ -24,8 +24,8 @@ PROOF_KINDS = ["quote", "visual_observation", "technical_check"]
 LIFT = re.compile(r"[+-]?\d+(-\d+)?%")
 
 
-def _schema(artifact_ids: list[str]) -> dict:
-    experiment = {
+def experiment_object(artifact_ids: list[str]) -> dict:
+    return {
         "type": "object",
         "additionalProperties": False,
         "properties": {
@@ -66,6 +66,14 @@ def _schema(artifact_ids: list[str]) -> dict:
             "confidence",
         ],
     }
+
+
+def normalize_experiments(raw: list[dict]) -> list[Experiment]:
+    return _experiments(raw)
+
+
+def _schema(artifact_ids: list[str]) -> dict:
+    experiment = experiment_object(artifact_ids)
     return {
         "type": "object",
         "additionalProperties": False,

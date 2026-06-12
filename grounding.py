@@ -21,6 +21,10 @@ def _norm(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+def quote_grounded(detail: str, corpus: str) -> bool:
+    return _norm(detail) in _norm(corpus)
+
+
 def _sentences(text: str) -> list[str]:
     return [s.strip() for s in re.split(r"(?<=[.!?])\s+|\n+", text) if s.strip()]
 
