@@ -16,7 +16,7 @@ Working artifacts live under `runs/<slug>/` (manifest, screenshots, page markdow
 1. **Crawl**: discover a representative set of surfaces (homepage, products, collections, key content, cart). Capture screenshots, markdown, and structured facts. Write a manifest of `Artifact`s.
 2. **Tech checks**: run the deterministic checks (HTTP probes plus Lighthouse via PageSpeed Insights). Never fake a result. If a check cannot run (PSI rate-limited or offline, tool absent), mark it `Unmeasured`. Never infer page speed from response time.
 3. **Competitors**: discover at least 3 real competitor brands via web search. Cite each competitor's own domain from a real source; do not invent category competitors.
-4. **Reason**: read `prompts/reason.md`. Over the manifest and tech findings:
+4. **Reason**: read `harness/prompts/reason.md`. Over the manifest and tech findings:
    - infer the commerce model (`dtc_transacting` | `retailer_routed` | `hybrid`) from evidence;
    - produce exactly 10 experiments spanning all 5 pillars;
    - each experiment cites an `evidence` artifact_id plus a typed `proof` (quote, visual observation, or technical check);
@@ -32,4 +32,4 @@ Working artifacts live under `runs/<slug>/` (manifest, screenshots, page markdow
 
 ## Sources of truth
 - Structure: `schemas/contract.py`.
-- Reasoning behavior: `prompts/reason.md`, shared by the headless runner and the coding agent.
+- Reasoning behavior: `harness/prompts/reason.md`, shared by the headless runner and the coding agent.

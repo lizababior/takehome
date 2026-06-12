@@ -12,7 +12,7 @@ from schemas import CommerceModel, Experiment, Pillar
 
 load_dotenv()
 RUNS = Path("runs")
-PROMPT = Path("prompts/reason.md")
+PROMPT = Path("harness/prompts/reason.md")
 
 PILLARS = [p.value for p in Pillar]
 MODELS = [m.value for m in CommerceModel]
