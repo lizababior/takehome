@@ -24,7 +24,8 @@ TABLE_SYS = """\
 Build a competitor table for a CRO audit from REAL web search results. Identify 3 or 4
 (never fewer than 3) genuine direct competitor BRANDS from the results. `domain` must be each
 brand's OWN official website (brand.com), never a review site or aggregator URL, and never invented.
-Compare honestly. Return JSON:
+Compare honestly. Keep every table field short: one concrete phrase or sentence fragment.
+Return JSON:
 {"rows":[{"name","domain","positioning","makes_easier","store_edge","pattern_to_adapt"}]}
 """
 

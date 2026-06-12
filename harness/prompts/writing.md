@@ -19,9 +19,16 @@ actually run. It is not a technical-SEO checklist. Hold this bar.
   or a real line of on-page copy. No generic "optimize" or "enhance" without a specific proof.
 
 ## Executive summary
-2 to 3 full paragraphs (each 3 or more sentences), separated by blank lines:
+2 to 3 paragraphs (2-3 sentences each), separated by blank lines:
 1. the single biggest **commercial** leak and why it costs sales,
 2. the compounding or secondary leaks,
 3. the store's strengths and the biggest upside.
 Lead with revenue, not a technical nit. Tight, concrete, executive prose. Tie every claim to a cited
 artifact. No generic CRO filler.
+
+## Concision
+- Use short, executive wording. Prefer one concrete sentence over a paragraph.
+- Experiment hypotheses may be 1-2 sentences. Primary changes and decision rules should be direct.
+- Competitor-table cells must be one crisp phrase or sentence fragment, not mini-paragraphs.
+- Technical-check details must be one specific sentence, not stack traces or implementation notes.
+- Do not list vendor/app examples unless the chosen app materially changes the recommendation.

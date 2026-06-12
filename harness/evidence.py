@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from grounding import facts_to_text
+from harness.grounding import facts_to_text
 
 RUNS = Path("runs")
 

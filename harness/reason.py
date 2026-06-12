@@ -8,8 +8,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 from pydantic import ValidationError
 
-from grounding import snap_quotes
 from harness.evidence import build_evidence_pack
+from harness.grounding import snap_quotes
 from llm import llm_structured
 from schemas import CommerceModel, Experiment, Pillar
 

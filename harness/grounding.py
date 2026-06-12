@@ -53,3 +53,22 @@ def snap_quotes(
         else:
             unfixable += 1
     return snapped, unfixable
+
+
+def ground_quotes(
+    experiments: list[Experiment], index: dict[str, str], cutoff: float = 0.6
+) -> None:
+    """Snap ungrounded quotes to the best matching sentence across all artifacts."""
+    for e in experiments:
+        if e.proof.kind != "quote" or quote_grounded(e.proof.detail, index.get(e.evidence, "")):
+            continue
+        targets = [_norm(t) for t in _sentences(e.proof.detail)] or [_norm(e.proof.detail)]
+        best_aid, best_sent, best = None, None, 0.0
+        for target in targets:
+            for aid, corpus in index.items():
+                for sentence in _sentences(corpus):
+                    r = difflib.SequenceMatcher(None, target, _norm(sentence)).ratio()
+                    if r > best:
+                        best, best_aid, best_sent = r, aid, sentence
+        if best >= cutoff:
+            e.evidence, e.proof.detail = best_aid, best_sent

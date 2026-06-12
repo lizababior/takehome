@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from evals.checks import run_gate
-from grounding import facts_to_text
+from harness.grounding import facts_to_text
 from schemas import AuditReport
 
 RUNS = Path("runs")

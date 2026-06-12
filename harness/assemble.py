@@ -1,12 +1,23 @@
 from __future__ import annotations
 
 import json
+import urllib.parse
 from pathlib import Path
 
 from schemas import AuditReport, Competitor, Experiment, TechCheck, structural_violations
 
 RUNS = Path("runs")
 OUT = Path("sample_output")
+
+
+def _cell(text: str) -> str:
+    return " ".join(text.split()).strip().replace("|", r"\|")
+
+
+def _domain(value: str) -> str:
+    parsed = urllib.parse.urlparse(value if "://" in value else f"//{value}")
+    host = parsed.netloc or parsed.path
+    return host.removeprefix("www.").rstrip("/")
 
 
 def render(r: AuditReport, artifacts: dict) -> str:
@@ -55,11 +66,18 @@ def render(r: AuditReport, artifacts: dict) -> str:
         "|" + "---|" * len(headers),
     ]
     for c in r.competitors:
-        cols = [c.name, c.domain, c.positioning, c.makes_easier, c.store_edge, c.pattern_to_adapt]
+        cols = [
+            _cell(c.name),
+            _domain(c.domain),
+            _cell(c.positioning),
+            _cell(c.makes_easier),
+            _cell(c.store_edge),
+            _cell(c.pattern_to_adapt),
+        ]
         lines.append("| " + " | ".join(cols) + " |")
     lines += ["", "## Technical checks", "", "| Check | Status | Detail |", "|---|---|---|"]
     for t in r.tech_checks:
-        lines.append(f"| {t.check} | {t.status.value} | {t.detail} |")
+        lines.append(f"| {_cell(t.check)} | {t.status.value} | {_cell(t.detail)} |")
     return "\n".join(lines)
 
 
