@@ -8,7 +8,7 @@ A single storefront URL. Nothing else.
 ## Output
 - `sample_output/<slug>_audit.json`, valid against `AuditReport` in `schemas/contract.py`
 - `sample_output/<slug>_audit.md`, assembled from the JSON
-- `eval_results/<slug>_eval.json`
+- `runs/<slug>/eval.json`
 
 Working artifacts live under `runs/<slug>/` (manifest, screenshots, page markdown, `tech_checks.json`, `competitors.json`). `slug` is the sanitized domain, for example `gingerpeople-com`.
 
@@ -22,7 +22,7 @@ Working artifacts live under `runs/<slug>/` (manifest, screenshots, page markdow
    - each experiment cites an `evidence` artifact_id plus a typed `proof` (quote, visual observation, or technical check);
    - judge leaks relative to the inferred model: a leak contradicts the store's own intent, not generic DTC.
 5. **Assemble**: build the `AuditReport`, run `structural_violations()`, repair violations.
-6. **Eval**: run the deterministic evaluator against the JSON, markdown, and artifacts. Repair hard failures before finalizing. Write `eval_results/<slug>_eval.json`.
+6. **Eval**: run the deterministic evaluator against the JSON, markdown, and artifacts. Repair hard failures before finalizing. Write `runs/<slug>/eval.json`.
 
 ## Bars
 - Cite everything: an `artifact_id` plus a proof (quote, visual observation, or technical-check id). Never invent a path, number, or status.

@@ -8,7 +8,6 @@ from grounding import facts_to_text
 from schemas import AuditReport
 
 RUNS = Path("runs")
-RESULTS = Path("eval_results")
 
 
 def load_index(slug: str) -> dict:
@@ -34,8 +33,9 @@ def score_report(slug: str, audit_path: str) -> dict:
     report = AuditReport.model_validate_json(Path(audit_path).read_text())
     gate = run_gate(report, load_index(slug), load_tech_checks(slug))
     result = {"slug": slug, **gate}
-    RESULTS.mkdir(exist_ok=True)
-    (RESULTS / f"{slug}_eval.json").write_text(json.dumps(result, indent=2))
+    run_dir = RUNS / slug
+    run_dir.mkdir(parents=True, exist_ok=True)
+    (run_dir / "eval.json").write_text(json.dumps(result, indent=2))
     return result
 
 
