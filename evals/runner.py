@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from evals.checks import run_gate
-from harness.grounding import facts_to_text
+from harness.grounding import artifact_text
 from schemas import AuditReport
 
 RUNS = Path("runs")
@@ -12,16 +12,13 @@ RUNS = Path("runs")
 
 def load_index(slug: str) -> dict:
     manifest = json.loads((RUNS / slug / "manifest.json").read_text())
-    index = {}
-    for a in manifest:
-        md_path = a.get("markdown_path")
-        markdown = Path(md_path).read_text() if md_path and Path(md_path).exists() else ""
-        markdown += "\n" + facts_to_text(a.get("extracted_facts") or {})
-        index[a["artifact_id"]] = {
-            "markdown": markdown,
+    return {
+        a["artifact_id"]: {
+            "markdown": artifact_text(a),
             "screenshot_path": a.get("screenshot_path"),
         }
-    return index
+        for a in manifest
+    }
 
 
 def load_tech_checks(slug: str) -> list[dict]:

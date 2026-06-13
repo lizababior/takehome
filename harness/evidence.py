@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from harness.grounding import facts_to_text
+from harness.grounding import corpus_index
 
 RUNS = Path("runs")
 
@@ -13,14 +13,13 @@ def build_evidence_pack(slug: str, cap: int = 300) -> tuple[str, str, list[str],
     (store, pack, artifact_ids, index) where index maps artifact_id -> searchable text."""
     manifest = json.loads((RUNS / slug / "manifest.json").read_text())
     blocks = []
-    index = {}
+    index = corpus_index(manifest)
     for a in manifest:
         path = a.get("markdown_path")
         full = Path(path).read_text() if path and Path(path).exists() else ""
         facts = {
             k: v for k, v in (a.get("extracted_facts") or {}).items() if v not in (None, [], False)
         }
-        index[a["artifact_id"]] = full + "\n" + facts_to_text(facts)
         md = " ".join(full.split()[:cap]) or "(empty)"
         blocks.append(
             f"## artifact_id: {a['artifact_id']}  [{a['role']}] {a['url']}\n"
