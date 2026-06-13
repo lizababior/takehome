@@ -3,6 +3,8 @@ __pycache__/
 *.pyc
 .env
 .firecrawl/
+.DS_Store
+.claude/
+.ruff_cache/
 runs/
 target_report.md
-.DS_Store
