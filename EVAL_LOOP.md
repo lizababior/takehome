@@ -1,0 +1,11 @@
+# EVAL_LOOP.md
+
+Right now the eval is a deterministic gate that runs on every report. It uses no LLM and costs almost nothing. It checks the structure, so ten experiments across all five pillars with every field filled in. It checks that every piece of evidence points at a real artifact from the crawl. And it checks that each claim's proof, whether that is a quote, a screenshot, or a technical check, actually shows up in what we crawled, not just that a file exists. When a report fails, a repair loop re-anchors the broken experiments and only re-asks the model if that does not fix it. Running the gate across a set of stores gives me a pass@k number, which is how I talk about reliability instead of just saying it works.
+
+The plan from here is to add layers on top of that gate over the next few months. The first is a regression suite that grows from real failures. When a human confirms a failure, I freeze that report and a few small variations of it, and the gate has to keep catching them. That way the suite tracks the failures we actually see, not ones I guessed at up front.
+
+The second is a semantic judge for the things the gate cannot check, like how grounded a claim is, how specific the play is, and whether the lift ranges look calibrated. A vision judge would cover the screenshot-based proofs. I would calibrate the judge against human labels first and only let it replace a review lane once it agrees with people often enough, since a judge I do not trust is not worth much.
+
+The third is letting the eval change itself. A change to the gate or the judge would only ship if it agrees with a held-out set of human labels more than the version it replaces, measured with Cohen's kappa. A change that just moves scores around without matching human judgment better does not ship.
+
+Humans are in the loop in three places today. They label new kinds of failures, they approve changes to the rubric, and they review the low-confidence reports. That surface should shrink over time, because each failure a human labels turns into an automated check, so they stop seeing that kind again. They end up only looking at what the suite has not seen before, and the kappa gate keeps the system from quietly handing more work back to them.
