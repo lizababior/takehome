@@ -22,6 +22,7 @@ PILLARS = [p.value for p in Pillar]
 MODELS = [m.value for m in CommerceModel]
 PROOF_KINDS = ["quote", "visual_observation", "technical_check"]
 LIFT = re.compile(r"[+-]?\d+(-\d+)?%")
+NEG_CUE = re.compile(r"\b(drop|down|decreas|declin|reduc|lower|loss|lose|fewer|less)", re.I)
 
 
 def experiment_object(artifact_ids: list[str]) -> dict:
@@ -89,9 +90,13 @@ def _schema(artifact_ids: list[str]) -> dict:
 def _experiments(raw: list[dict]) -> list[Experiment]:
     out = []
     for e in raw:
-        m = LIFT.search(str(e.get("expected_lift", "")))
+        text = str(e.get("expected_lift", ""))
+        m = LIFT.search(text)
         if m:
-            e["expected_lift"] = m.group(0)  # extract the % range from any trailing prose
+            tok = m.group(0)  # extract the % range from any trailing prose
+            if not tok.startswith(("+", "-")) and NEG_CUE.search(text):
+                tok = "-" + tok  # a worded decline ("drops 5%") is a negative lift
+            e["expected_lift"] = tok
         try:
             out.append(Experiment(**e))
         except ValidationError:

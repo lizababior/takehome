@@ -7,7 +7,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from harness.evidence import build_evidence_pack
-from harness.grounding import ground_quotes, quote_grounded
+from harness.grounding import quote_grounded, reanchor_quotes
 from harness.reason import experiment_object, normalize_experiments
 from llm import llm_structured
 
@@ -41,19 +41,6 @@ def _grounded(e: dict, index: dict, tech_names: set[str]) -> bool:
     return True  # visual_observation is deferred to the vision judge, not failed by the gate
 
 
-def _reanchor(exps: list[dict], index: dict) -> None:
-    """Re-point a quote to whichever artifact actually contains it."""
-    for e in exps:
-        if e["proof"]["kind"] != "quote" or quote_grounded(
-            e["proof"]["detail"], index.get(e["evidence"], "")
-        ):
-            continue
-        for aid, corpus in index.items():
-            if quote_grounded(e["proof"]["detail"], corpus):
-                e["evidence"] = aid
-                break
-
-
 def repair(slug: str, attempts: int = 2) -> dict:
     data = json.loads((RUNS / slug / "reasoning.json").read_text())
     _, pack, artifact_ids, index = build_evidence_pack(slug)
@@ -67,7 +54,7 @@ def repair(slug: str, attempts: int = 2) -> dict:
     }
 
     for _ in range(attempts):
-        _reanchor(exps, index)  # deterministic re-citation before any LLM re-ask
+        reanchor_quotes(exps, index)  # deterministic re-citation before any LLM re-ask
         bad = [i for i, e in enumerate(exps) if not _grounded(e, index, tech_names)]
         if not bad:
             break
@@ -79,8 +66,8 @@ def repair(slug: str, attempts: int = 2) -> dict:
         for i, f in zip(bad, fixed):
             exps[i] = f
 
+    reanchor_quotes(exps, index)  # anchor any quotes from the final re-ask
     valid = normalize_experiments(exps)
-    ground_quotes(valid, index)
     data["experiments"] = [e.model_dump(mode="json") for e in valid]
     (RUNS / slug / "reasoning.json").write_text(json.dumps(data, indent=2))
     return data
