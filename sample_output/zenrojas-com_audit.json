@@ -1,197 +1,197 @@
 {
   "store": "https://zenrojas.com",
   "commerce_model": "dtc_transacting",
-  "executive_summary": "The single biggest commercial leak at Zen Rojas is inventory: four of the eight teas in the /collections/teas catalogue — Premium Sencha, Heartburn Organic Tea, Organic Sleep Tea, and Unwind Organic Tea — are sold out with no back-in-stock capture, meaning high-intent shoppers who land on the store's core wellness SKUs leave empty-handed and are never recovered. This is compounded by a homepage that leads with the $8 Mug rather than the tea catalogue, burying the brand's actual value proposition behind an accessory.\n\nSecondary leaks compound the problem. The free-shipping threshold ($30, per the FAQ) is never surfaced in the cart or on product pages, leaving an easy AOV lever untouched. The store's most powerful trust asset — \"Proudly Veteran-Owned and family operated, ethically sourced from Australia\" — is buried on the About page and absent from the buy path. With only 4 reviews on the mug and no visible review counts on tea PDPs, social proof is too thin to convert skeptical first-time buyers.\n\nThe brand's strengths are real: a clear wellness positioning across four distinct need-states (Sleep, Immunity, Energy, Digestion), an existing \"Frequently Bought Together\" bundle widget, sampler SKUs starting at $2, and a veteran-owned story that differentiates in a crowded tea market. Fixing the sold-out recovery flow, reordering the homepage around need-state tea discovery, and surfacing the shipping threshold in-cart could meaningfully lift both conversion rate and AOV within a single sprint.",
+  "executive_summary": "Zen Rojas faces a significant commercial leak due to the lack of clear product differentiation and bundling opportunities, which could enhance average order value (AOV). The store offers a variety of tea products and accessories, but the absence of curated bundles or kits that combine these items into cohesive offerings limits potential upsell opportunities. This is compounded by the fact that some products, like the Tea Seeper, are sold out, which could frustrate customers looking to purchase complete sets or gifts.\n\nSecondary leaks include the absence of a subscription model for recurring purchases, which could improve customer retention by encouraging repeat orders. Additionally, the store's technical performance is hindered by a failed SSL certificate and suboptimal mobile page speed, which could deter potential customers from completing purchases.\n\nDespite these challenges, Zen Rojas benefits from strong trust signals such as being veteran-owned and offering 100% organic products. By addressing the commercial and technical issues, the store can leverage its unique brand story and product quality to drive higher conversion rates and customer loyalty.",
   "experiments": [
     {
-      "exp_id": "exp-215229fff093",
-      "title": "Add back-in-stock email capture to all sold-out tea PDPs",
-      "pillar": "Conversion",
-      "surface": "Tea Collection Page",
-      "url": "https://zenrojas.com/collections/teas",
-      "evidence": "product_products-tea-seeper",
+      "exp_id": "exp-d51182bceada",
+      "title": "Introduce Product Bundles to Increase AOV",
+      "pillar": "AOV",
+      "surface": "homepage",
+      "url": "https://zenrojas.com",
+      "evidence": "homepage_home",
       "proof": {
-        "kind": "visual_observation",
-        "detail": "The /collections/teas page shows Premium Sencha Organic Green Tea, Heartburn Organic Tea, Organic Sleep Tea, and Unwind Organic Tea all marked Sold Out with no email capture or notify-me CTA visible.",
+        "kind": "quote",
+        "detail": "Frequently bought together ![Zen Rojas Mug 11oz](https://cdn.shopify.com/s/files/1/0275/7397/7165/files/FullSizeRender_400x400.heic?v=1702189868) ![tea-infuser-zen-rojas](https://cdn.shopify.com/s/files/1/0275/7397/7165/files/6974D07E-2143-4466-84AC-4450E8C9687A_400x400.jpg?v=1705451856) Total Selected items will be added to cart. $13.00 Add bundle to cart.",
         "check": null
       },
-      "hypothesis": "Shoppers landing on sold-out wellness tea PDPs (Sleep, Sencha, Heartburn, Unwind) have high purchase intent but no recovery path. Adding a 'Notify Me' email capture will convert lost visits into a warm re-engagement list and recover sales when stock returns.",
-      "primary_change": "Deploy a back-in-stock notify-me form on all four sold-out tea PDPs replacing the inactive 'Sold Out' button.",
-      "primary_kpi": "Email capture rate on sold-out PDPs",
-      "decision_rule": "Ship if captured emails convert to purchases at ≥10% when restocked, measured over first restock cycle.",
-      "expected_lift": "+15-25%",
+      "hypothesis": "Creating product bundles that combine complementary items like the Zen Rojas Mug and Tea Infuser will encourage customers to purchase more items per transaction, increasing the average order value.",
+      "primary_change": "Add curated product bundles to the homepage and product pages.",
+      "primary_kpi": "Average Order Value",
+      "decision_rule": "If AOV increases by at least 10% over 4 weeks, implement bundles permanently.",
+      "expected_lift": "+10-15%",
       "confidence": 85
     },
     {
-      "exp_id": "exp-c9af6d5196a3",
-      "title": "Reorder homepage hero to lead with need-state tea discovery, not the mug",
-      "pillar": "Conversion",
-      "surface": "Homepage",
-      "url": "https://zenrojas.com",
-      "evidence": "homepage_home",
+      "exp_id": "exp-982daba0816a",
+      "title": "Highlight Subscription Benefits on Product Pages",
+      "pillar": "Retention",
+      "surface": "product",
+      "url": "https://zenrojas.com/products/tea-bags",
+      "evidence": "content_pages-faqs",
       "proof": {
         "kind": "quote",
-        "detail": "Zen Rojas Mug 11oz Sale pricePrice$8.00Regular price",
+        "detail": "Our teas are crafted to bring harmony to your day — one mindful cup at a time. Veteran owned and family operated, Zen Rojas was born from a simple truth: calm is something we create.",
         "check": null
       },
-      "hypothesis": "The homepage currently opens on the $8 Mug PDP, bypassing the brand's core tea catalogue and the four need-state entry points (Sleep, Immunity, Energy, Digestion). Leading with need-state tea discovery will better match visitor intent and increase add-to-cart on higher-margin tea SKUs.",
-      "primary_change": "Replace the homepage hero with a need-state selector (Sleep / Immunity / Energy / Digestion) linking to the relevant tea PDPs, and move the mug to an accessories section below the fold.",
-      "primary_kpi": "Homepage-to-tea-PDP click-through rate",
-      "decision_rule": "Ship if tea PDP CTR from homepage increases ≥20% and overall session-to-cart rate improves vs. control.",
-      "expected_lift": "+10-18%",
-      "confidence": 78
-    },
-    {
-      "exp_id": "exp-43f5a0e39eb5",
-      "title": "Surface free-shipping threshold progress bar in cart",
-      "pillar": "AOV",
-      "surface": "Cart",
-      "url": "https://zenrojas.com/cart",
-      "evidence": "cart_cart",
-      "proof": {
-        "kind": "quote",
-        "detail": "Enable cookies to use the shopping cart",
-        "check": null
-      },
-      "hypothesis": "The $30 free-shipping threshold exists (per FAQ) but is never shown in the cart. A progress bar showing 'Add $X more for free shipping' will nudge shoppers to add a second tea or accessory to qualify, lifting AOV.",
-      "primary_change": "Add a free-shipping progress bar to the cart drawer/page showing distance to the $30 threshold, with a 'You might also like' row featuring the Tea Infuser ($5) or Tea Bags ($5).",
-      "primary_kpi": "Average order value",
-      "decision_rule": "Ship if AOV increases ≥$2.50 and cart-to-checkout rate holds within 2pp of control.",
-      "expected_lift": "+8-14%",
+      "hypothesis": "Highlighting the benefits of a subscription model for teas on product pages will increase customer retention by providing a convenient way for customers to receive their favorite teas regularly.",
+      "primary_change": "Introduce a subscription option on product pages for recurring tea deliveries.",
+      "primary_kpi": "Customer Retention Rate",
+      "decision_rule": "If subscription sign-ups reach 5% of total sales within 3 months, expand the model to more products.",
+      "expected_lift": "+5-10%",
       "confidence": 80
     },
     {
-      "exp_id": "exp-1daac1e2dd9f",
-      "title": "Promote the Starter Kit bundle (Mug + Infuser + Sampler) as a named gift set",
-      "pillar": "AOV",
-      "surface": "Homepage",
-      "url": "https://zenrojas.com",
-      "evidence": "homepage_home",
-      "proof": {
-        "kind": "quote",
-        "detail": "Add bundle to cart",
-        "check": null
-      },
-      "hypothesis": "The store already surfaces a Mug + Infuser bundle ($13) via 'Frequently Bought Together', but it lacks a named gift-set identity or sampler inclusion. Packaging Mug + Infuser + Tea Bag Sampler as a 'Zen Starter Kit' at a slight discount (~$17 vs. $18 à la carte) will increase bundle attach rate and AOV.",
-      "primary_change": "Create a dedicated 'Zen Starter Kit' bundle product (Mug + Infuser + Tea Bag Sampler) at $17, featured on the homepage and in the cart upsell row.",
-      "primary_kpi": "Bundle attach rate / AOV",
-      "decision_rule": "Ship if bundle accounts for ≥15% of orders and AOV lifts ≥$3 vs. control within 30 days.",
-      "expected_lift": "+12-20%",
-      "confidence": 72
-    },
-    {
-      "exp_id": "exp-3fab581bbc8d",
-      "title": "Add a tea subscription option to in-stock tea PDPs",
-      "pillar": "Retention",
-      "surface": "Tea Collection Page",
-      "url": "https://zenrojas.com/collections/teas",
-      "evidence": "collection_collections-teas",
-      "proof": {
-        "kind": "quote",
-        "detail": "All**Zen Rojas teas**are**100% organic and ethically sourced**, ensuring**premium quality**and**sustainability**in every cup.",
-        "check": null
-      },
-      "hypothesis": "Organic loose-leaf tea is a consumable with a natural replenishment cycle. Offering a subscribe-and-save option (e.g. 10% off, every 30/60 days) on in-stock SKUs like Bodyguard Organic Tea ($13) and Organic Black Tea ($8) will convert one-time buyers into recurring revenue.",
-      "primary_change": "Add subscribe-and-save toggle (10% discount, 30/60-day cadence) to all in-stock tea PDPs, with a brief 'Never run out' message.",
-      "primary_kpi": "Subscription opt-in rate / repeat purchase rate",
-      "decision_rule": "Ship if subscription opt-in rate exceeds 8% of tea PDP add-to-carts within 60 days.",
-      "expected_lift": "+20-35%",
-      "confidence": 70
-    },
-    {
-      "exp_id": "exp-b267c9b8bcec",
-      "title": "Surface the Veteran-Owned trust story in the buying box on all PDPs",
-      "pillar": "Conversion",
-      "surface": "Product Page — Zen Rojas Mug",
-      "url": "https://zenrojas.com/products/zen-rojas-mug",
-      "evidence": "product_products-zen-rojas-mug",
-      "proof": {
-        "kind": "quote",
-        "detail": "trust_signals: Veteran owned, family operated, crafted with intention.",
-        "check": null
-      },
-      "hypothesis": "The Veteran-Owned, family-operated, Australia-sourced story is a strong differentiator but is only visible on the About page. Adding a one-line trust badge ('Veteran-Owned · Family Operated · Sourced from Australia') directly beneath the Add to Cart button on all PDPs will reduce purchase hesitation for first-time buyers.",
-      "primary_change": "Add a 3-icon trust bar (Veteran-Owned, Family Operated, Ethically Sourced from Australia) to the buying box on all PDPs, below the ATC button.",
-      "primary_kpi": "PDP-to-cart conversion rate",
-      "decision_rule": "Ship if PDP add-to-cart rate improves ≥5% vs. control over 21 days.",
-      "expected_lift": "+5-10%",
-      "confidence": 74
-    },
-    {
-      "exp_id": "exp-9ac1ad89528e",
-      "title": "Create need-state landing pages for paid/social acquisition (e.g. 'Best Tea for Sleep')",
-      "pillar": "Acquisition",
-      "surface": "Content Page",
-      "url": "https://zenrojas.com/pages/aboutus",
-      "evidence": "content_pages-aboutus",
-      "proof": {
-        "kind": "quote",
-        "detail": "Domestically, shipping costs on orders under $30 is $4.90. Free",
-        "check": null
-      },
-      "hypothesis": "Zen Rojas has four clearly defined wellness need-states (Sleep, Immunity, Energy, Digestion) but no dedicated landing pages for paid search or social campaigns. Building a 'Best Organic Tea for Sleep' landing page anchored to the Organic Sleep Tea (when restocked) and sampler will improve paid traffic quality and lower CAC.",
-      "primary_change": "Build one need-state landing page per pillar (Sleep, Immunity, Energy, Digestion) with benefit copy, the relevant tea PDP CTA, and a sampler upsell, optimised for 'organic [condition] tea' search terms.",
-      "primary_kpi": "Paid traffic conversion rate / CAC",
-      "decision_rule": "Ship if landing page conversion rate exceeds the current collection page rate by ≥15% in a 4-week paid test.",
-      "expected_lift": "+15-25%",
-      "confidence": 68
-    },
-    {
-      "exp_id": "exp-c5c636779ef2",
-      "title": "Add a post-purchase reorder prompt and ritual-building email sequence",
-      "pillar": "Retention",
-      "surface": "Cart",
-      "url": "https://zenrojas.com/cart",
-      "evidence": "homepage_home",
-      "proof": {
-        "kind": "quote",
-        "detail": "Taxes and shipping calculated at checkout Checkout",
-        "check": null
-      },
-      "hypothesis": "With a 2-year shelf life and a 6-month freshness window once opened (per FAQ), tea buyers have a predictable reorder window. A post-purchase email sequence at day 25 ('Running low? Reorder your blend') with a one-click reorder link will recover lapsed buyers before they switch brands.",
-      "primary_change": "Build a 3-email post-purchase sequence (day 7 ritual tips, day 20 'how's your tea?', day 25 reorder prompt with 10% loyalty discount) triggered from first purchase.",
-      "primary_kpi": "30/60-day repeat purchase rate",
-      "decision_rule": "Ship if 60-day repeat purchase rate lifts ≥5pp vs. non-email cohort.",
-      "expected_lift": "+15-30%",
-      "confidence": 72
-    },
-    {
-      "exp_id": "exp-39b98bb6a6f8",
-      "title": "Fix mobile page speed to reduce bounce on tea PDPs",
+      "exp_id": "exp-a6d2449fae99",
+      "title": "Enhance Mobile Page Speed for Better Conversion",
       "pillar": "Performance",
-      "surface": "Homepage",
+      "surface": "homepage",
       "url": "https://zenrojas.com",
       "evidence": "homepage_home",
       "proof": {
         "kind": "technical_check",
-        "detail": "Lighthouse mobile performance score is 59/100, indicating significant render delays that will cause high bounce rates on mobile, where most social and paid tea traffic lands.",
+        "detail": "Lighthouse performance 59/100.",
         "check": "Page Speed Mobile"
       },
-      "hypothesis": "A mobile Lighthouse score of 59/100 creates meaningful friction for the social and paid audiences most likely to discover Zen Rojas on mobile. Improving to ≥75 (via image format optimisation — the store uses .heic files — and deferring non-critical scripts) will reduce bounce and increase PDP engagement.",
-      "primary_change": "Convert all .heic product images to WebP/AVIF, lazy-load below-fold images, and defer third-party chat/review scripts.",
-      "primary_kpi": "Mobile bounce rate / mobile session-to-cart rate",
-      "decision_rule": "Ship if mobile Lighthouse score reaches ≥75 and mobile bounce rate drops ≥5pp.",
-      "expected_lift": "+6-12%",
-      "confidence": 76
+      "hypothesis": "Improving mobile page speed will reduce bounce rates and increase conversion rates by providing a smoother user experience.",
+      "primary_change": "Optimize images and scripts to improve mobile page speed.",
+      "primary_kpi": "Conversion Rate",
+      "decision_rule": "If mobile conversion rate increases by 5% within 2 months, continue optimizing other pages.",
+      "expected_lift": "+5-8%",
+      "confidence": 75
     },
     {
-      "exp_id": "exp-89bb3b054e7f",
-      "title": "Add structured data (Product JSON-LD) to tea PDPs to unlock Google rich results",
+      "exp_id": "exp-d0f2e843c277",
+      "title": "Fix SSL Certificate to Build Trust",
+      "pillar": "Performance",
+      "surface": "homepage",
+      "url": "https://zenrojas.com",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "technical_check",
+        "detail": "TLS handshake failed: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed.",
+        "check": "SSL Certificate"
+      },
+      "hypothesis": "Fixing the SSL certificate will increase customer trust and reduce cart abandonment rates.",
+      "primary_change": "Resolve SSL certificate issues to ensure secure transactions.",
+      "primary_kpi": "Cart Abandonment Rate",
+      "decision_rule": "If cart abandonment decreases by 10% within 1 month, maintain SSL monitoring.",
+      "expected_lift": "-10-15%",
+      "confidence": 90
+    },
+    {
+      "exp_id": "exp-ee8de4af1c2e",
+      "title": "Create a Dedicated Landing Page for Best Sellers",
       "pillar": "Acquisition",
-      "surface": "Product Page — Tea Bags",
+      "surface": "collection",
+      "url": "https://zenrojas.com/collections/best-sellers",
+      "evidence": "collection_collections-best-sellers",
+      "proof": {
+        "kind": "visual_observation",
+        "detail": "The collection page features popular items like Zen Rojas Tea Bag Samplers and Bodyguard Organic Tea, indicating a focus on best-selling products.",
+        "check": null
+      },
+      "hypothesis": "A dedicated landing page for best sellers will attract new customers by showcasing popular products and driving targeted traffic.",
+      "primary_change": "Design a best sellers landing page with targeted SEO keywords.",
+      "primary_kpi": "New Customer Acquisition",
+      "decision_rule": "If traffic to the best sellers page increases by 20% in 3 months, expand SEO efforts to other collections.",
+      "expected_lift": "+15-20%",
+      "confidence": 85
+    },
+    {
+      "exp_id": "exp-dfeca9cf3957",
+      "title": "Highlight Free Shipping Threshold on Product Pages",
+      "pillar": "Conversion",
+      "surface": "product",
       "url": "https://zenrojas.com/products/tea-bags",
       "evidence": "product_products-tea-bags",
       "proof": {
+        "kind": "quote",
+        "detail": "Pay over time for orders over $35.00 with Learn more",
+        "check": null
+      },
+      "hypothesis": "Highlighting the free shipping threshold on product pages will encourage customers to add more items to their cart to qualify for free shipping, thus increasing conversion rates.",
+      "primary_change": "Add a banner on product pages indicating the free shipping threshold.",
+      "primary_kpi": "Conversion Rate",
+      "decision_rule": "If conversion rate increases by 5% within 2 months, keep the banner permanently.",
+      "expected_lift": "+5-7%",
+      "confidence": 80
+    },
+    {
+      "exp_id": "exp-e9e1f05a033b",
+      "title": "Promote Veteran-Owned and Family Operated Story",
+      "pillar": "Acquisition",
+      "surface": "content",
+      "url": "https://zenrojas.com/pages/faqs",
+      "evidence": "content_pages-faqs",
+      "proof": {
+        "kind": "quote",
+        "detail": "Proudly Veteran-Owned and family operated",
+        "check": null
+      },
+      "hypothesis": "Promoting the veteran-owned and family-operated story will resonate with customers and increase brand loyalty, attracting new customers who value these attributes.",
+      "primary_change": "Feature the brand story prominently on the homepage and marketing materials.",
+      "primary_kpi": "Brand Engagement",
+      "decision_rule": "If brand engagement metrics increase by 10% in 3 months, continue highlighting the story in campaigns.",
+      "expected_lift": "+10-12%",
+      "confidence": 85
+    },
+    {
+      "exp_id": "exp-a9871abcc76a",
+      "title": "Address Sold Out Products to Improve Inventory Management",
+      "pillar": "Conversion",
+      "surface": "product",
+      "url": "https://zenrojas.com/products/tea-seeper",
+      "evidence": "product_products-tea-seeper",
+      "proof": {
+        "kind": "visual_observation",
+        "detail": "The product page for the Tea Seeper shows the item as 'Sold Out'.",
+        "check": null
+      },
+      "hypothesis": "Addressing sold-out products by improving inventory management will reduce customer frustration and improve conversion rates.",
+      "primary_change": "Implement a back-in-stock notification system for sold-out products.",
+      "primary_kpi": "Conversion Rate",
+      "decision_rule": "If conversion rate for previously sold-out products increases by 5% within 2 months, expand the system to all products.",
+      "expected_lift": "+5-8%",
+      "confidence": 75
+    },
+    {
+      "exp_id": "exp-e56bb6f3fd8d",
+      "title": "Add JSON-LD for Better SEO",
+      "pillar": "Performance",
+      "surface": "homepage",
+      "url": "https://zenrojas.com",
+      "evidence": "homepage_home",
+      "proof": {
         "kind": "technical_check",
-        "detail": "No JSON-LD structured data is present on the homepage or PDPs, meaning Zen Rojas tea products are ineligible for Google Shopping rich results and product star snippets in organic search.",
+        "detail": "No JSON-LD on homepage.",
         "check": "Structured Data"
       },
-      "hypothesis": "Without Product JSON-LD (name, price, availability, review aggregate), Zen Rojas cannot appear in Google's rich product results for high-intent queries like 'organic sleep tea'. Adding schema to all in-stock tea PDPs will improve organic click-through rate from search.",
-      "primary_change": "Add Product JSON-LD schema (name, price, availability, brand, aggregateRating) to all tea PDPs via Shopify theme or a schema app.",
-      "primary_kpi": "Organic search CTR on tea PDPs",
-      "decision_rule": "Ship if Google Search Console shows rich result impressions within 30 days of indexing and CTR improves ≥10% vs. pre-implementation baseline.",
-      "expected_lift": "+8-15%",
-      "confidence": 71
+      "hypothesis": "Adding JSON-LD structured data will improve search engine visibility and drive more organic traffic to the site.",
+      "primary_change": "Implement JSON-LD structured data on the homepage.",
+      "primary_kpi": "Organic Traffic",
+      "decision_rule": "If organic traffic increases by 10% within 3 months, apply JSON-LD to other key pages.",
+      "expected_lift": "+10-15%",
+      "confidence": 80
+    },
+    {
+      "exp_id": "exp-e64dc445bed8",
+      "title": "Introduce a Loyalty Program to Encourage Repeat Purchases",
+      "pillar": "Retention",
+      "surface": "homepage",
+      "url": "https://zenrojas.com",
+      "evidence": "homepage_home",
+      "proof": {
+        "kind": "quote",
+        "detail": "Every Zen Rojas purchase comes with a**30-Day Warranty**for added peace of mind.",
+        "check": null
+      },
+      "hypothesis": "A loyalty program will incentivize repeat purchases by rewarding customers for their continued patronage.",
+      "primary_change": "Launch a points-based loyalty program for repeat customers.",
+      "primary_kpi": "Repeat Purchase Rate",
+      "decision_rule": "If repeat purchase rate increases by 10% within 6 months, expand the program with more rewards.",
+      "expected_lift": "+10-15%",
+      "confidence": 85
     }
   ],
   "competitors": [

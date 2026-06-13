@@ -4,143 +4,143 @@
 
 ## Executive summary
 
-The single biggest commercial leak at Zen Rojas is inventory: four of the eight teas in the /collections/teas catalogue — Premium Sencha, Heartburn Organic Tea, Organic Sleep Tea, and Unwind Organic Tea — are sold out with no back-in-stock capture, meaning high-intent shoppers who land on the store's core wellness SKUs leave empty-handed and are never recovered. This is compounded by a homepage that leads with the $8 Mug rather than the tea catalogue, burying the brand's actual value proposition behind an accessory.
+Zen Rojas faces a significant commercial leak due to the lack of clear product differentiation and bundling opportunities, which could enhance average order value (AOV). The store offers a variety of tea products and accessories, but the absence of curated bundles or kits that combine these items into cohesive offerings limits potential upsell opportunities. This is compounded by the fact that some products, like the Tea Seeper, are sold out, which could frustrate customers looking to purchase complete sets or gifts.
 
-Secondary leaks compound the problem. The free-shipping threshold ($30, per the FAQ) is never surfaced in the cart or on product pages, leaving an easy AOV lever untouched. The store's most powerful trust asset — "Proudly Veteran-Owned and family operated, ethically sourced from Australia" — is buried on the About page and absent from the buy path. With only 4 reviews on the mug and no visible review counts on tea PDPs, social proof is too thin to convert skeptical first-time buyers.
+Secondary leaks include the absence of a subscription model for recurring purchases, which could improve customer retention by encouraging repeat orders. Additionally, the store's technical performance is hindered by a failed SSL certificate and suboptimal mobile page speed, which could deter potential customers from completing purchases.
 
-The brand's strengths are real: a clear wellness positioning across four distinct need-states (Sleep, Immunity, Energy, Digestion), an existing "Frequently Bought Together" bundle widget, sampler SKUs starting at $2, and a veteran-owned story that differentiates in a crowded tea market. Fixing the sold-out recovery flow, reordering the homepage around need-state tea discovery, and surfacing the shipping threshold in-cart could meaningfully lift both conversion rate and AOV within a single sprint.
+Despite these challenges, Zen Rojas benefits from strong trust signals such as being veteran-owned and offering 100% organic products. By addressing the commercial and technical issues, the store can leverage its unique brand story and product quality to drive higher conversion rates and customer loyalty.
 
 ## Proposed experiments
 
-### exp-215229fff093 - Add back-in-stock email capture to all sold-out tea PDPs
+### exp-d51182bceada - Introduce Product Bundles to Increase AOV
 
-**Pillar:** Conversion
-**Affected surface:** Tea Collection Page
-**URL:** https://zenrojas.com/collections/teas
-**Evidence:** `runs/zenrojas-com/screenshots/product_products-tea-seeper.png`
-**Hypothesis:** Shoppers landing on sold-out wellness tea PDPs (Sleep, Sencha, Heartburn, Unwind) have high purchase intent but no recovery path. Adding a 'Notify Me' email capture will convert lost visits into a warm re-engagement list and recover sales when stock returns.
-**Primary change:** Deploy a back-in-stock notify-me form on all four sold-out tea PDPs replacing the inactive 'Sold Out' button.
-**Primary KPI:** Email capture rate on sold-out PDPs
-**Decision rule:** Ship if captured emails convert to purchases at ≥10% when restocked, measured over first restock cycle.
-**Expected lift:** +15-25%
+**Pillar:** AOV
+**Affected surface:** homepage
+**URL:** https://zenrojas.com
+**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
+**Hypothesis:** Creating product bundles that combine complementary items like the Zen Rojas Mug and Tea Infuser will encourage customers to purchase more items per transaction, increasing the average order value.
+**Primary change:** Add curated product bundles to the homepage and product pages.
+**Primary KPI:** Average Order Value
+**Decision rule:** If AOV increases by at least 10% over 4 weeks, implement bundles permanently.
+**Expected lift:** +10-15%
 **Confidence:** 85%
 
-### exp-c9af6d5196a3 - Reorder homepage hero to lead with need-state tea discovery, not the mug
+### exp-982daba0816a - Highlight Subscription Benefits on Product Pages
 
-**Pillar:** Conversion
-**Affected surface:** Homepage
-**URL:** https://zenrojas.com
-**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
-**Hypothesis:** The homepage currently opens on the $8 Mug PDP, bypassing the brand's core tea catalogue and the four need-state entry points (Sleep, Immunity, Energy, Digestion). Leading with need-state tea discovery will better match visitor intent and increase add-to-cart on higher-margin tea SKUs.
-**Primary change:** Replace the homepage hero with a need-state selector (Sleep / Immunity / Energy / Digestion) linking to the relevant tea PDPs, and move the mug to an accessories section below the fold.
-**Primary KPI:** Homepage-to-tea-PDP click-through rate
-**Decision rule:** Ship if tea PDP CTR from homepage increases ≥20% and overall session-to-cart rate improves vs. control.
-**Expected lift:** +10-18%
-**Confidence:** 78%
-
-### exp-43f5a0e39eb5 - Surface free-shipping threshold progress bar in cart
-
-**Pillar:** AOV
-**Affected surface:** Cart
-**URL:** https://zenrojas.com/cart
-**Evidence:** `runs/zenrojas-com/screenshots/cart_cart.png`
-**Hypothesis:** The $30 free-shipping threshold exists (per FAQ) but is never shown in the cart. A progress bar showing 'Add $X more for free shipping' will nudge shoppers to add a second tea or accessory to qualify, lifting AOV.
-**Primary change:** Add a free-shipping progress bar to the cart drawer/page showing distance to the $30 threshold, with a 'You might also like' row featuring the Tea Infuser ($5) or Tea Bags ($5).
-**Primary KPI:** Average order value
-**Decision rule:** Ship if AOV increases ≥$2.50 and cart-to-checkout rate holds within 2pp of control.
-**Expected lift:** +8-14%
+**Pillar:** Retention
+**Affected surface:** product
+**URL:** https://zenrojas.com/products/tea-bags
+**Evidence:** `runs/zenrojas-com/screenshots/content_pages-faqs.png`
+**Hypothesis:** Highlighting the benefits of a subscription model for teas on product pages will increase customer retention by providing a convenient way for customers to receive their favorite teas regularly.
+**Primary change:** Introduce a subscription option on product pages for recurring tea deliveries.
+**Primary KPI:** Customer Retention Rate
+**Decision rule:** If subscription sign-ups reach 5% of total sales within 3 months, expand the model to more products.
+**Expected lift:** +5-10%
 **Confidence:** 80%
 
-### exp-1daac1e2dd9f - Promote the Starter Kit bundle (Mug + Infuser + Sampler) as a named gift set
-
-**Pillar:** AOV
-**Affected surface:** Homepage
-**URL:** https://zenrojas.com
-**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
-**Hypothesis:** The store already surfaces a Mug + Infuser bundle ($13) via 'Frequently Bought Together', but it lacks a named gift-set identity or sampler inclusion. Packaging Mug + Infuser + Tea Bag Sampler as a 'Zen Starter Kit' at a slight discount (~$17 vs. $18 à la carte) will increase bundle attach rate and AOV.
-**Primary change:** Create a dedicated 'Zen Starter Kit' bundle product (Mug + Infuser + Tea Bag Sampler) at $17, featured on the homepage and in the cart upsell row.
-**Primary KPI:** Bundle attach rate / AOV
-**Decision rule:** Ship if bundle accounts for ≥15% of orders and AOV lifts ≥$3 vs. control within 30 days.
-**Expected lift:** +12-20%
-**Confidence:** 72%
-
-### exp-3fab581bbc8d - Add a tea subscription option to in-stock tea PDPs
-
-**Pillar:** Retention
-**Affected surface:** Tea Collection Page
-**URL:** https://zenrojas.com/collections/teas
-**Evidence:** `runs/zenrojas-com/screenshots/collection_collections-teas.png`
-**Hypothesis:** Organic loose-leaf tea is a consumable with a natural replenishment cycle. Offering a subscribe-and-save option (e.g. 10% off, every 30/60 days) on in-stock SKUs like Bodyguard Organic Tea ($13) and Organic Black Tea ($8) will convert one-time buyers into recurring revenue.
-**Primary change:** Add subscribe-and-save toggle (10% discount, 30/60-day cadence) to all in-stock tea PDPs, with a brief 'Never run out' message.
-**Primary KPI:** Subscription opt-in rate / repeat purchase rate
-**Decision rule:** Ship if subscription opt-in rate exceeds 8% of tea PDP add-to-carts within 60 days.
-**Expected lift:** +20-35%
-**Confidence:** 70%
-
-### exp-b267c9b8bcec - Surface the Veteran-Owned trust story in the buying box on all PDPs
-
-**Pillar:** Conversion
-**Affected surface:** Product Page — Zen Rojas Mug
-**URL:** https://zenrojas.com/products/zen-rojas-mug
-**Evidence:** `runs/zenrojas-com/screenshots/product_products-zen-rojas-mug.png`
-**Hypothesis:** The Veteran-Owned, family-operated, Australia-sourced story is a strong differentiator but is only visible on the About page. Adding a one-line trust badge ('Veteran-Owned · Family Operated · Sourced from Australia') directly beneath the Add to Cart button on all PDPs will reduce purchase hesitation for first-time buyers.
-**Primary change:** Add a 3-icon trust bar (Veteran-Owned, Family Operated, Ethically Sourced from Australia) to the buying box on all PDPs, below the ATC button.
-**Primary KPI:** PDP-to-cart conversion rate
-**Decision rule:** Ship if PDP add-to-cart rate improves ≥5% vs. control over 21 days.
-**Expected lift:** +5-10%
-**Confidence:** 74%
-
-### exp-9ac1ad89528e - Create need-state landing pages for paid/social acquisition (e.g. 'Best Tea for Sleep')
-
-**Pillar:** Acquisition
-**Affected surface:** Content Page
-**URL:** https://zenrojas.com/pages/aboutus
-**Evidence:** `runs/zenrojas-com/screenshots/content_pages-aboutus.png`
-**Hypothesis:** Zen Rojas has four clearly defined wellness need-states (Sleep, Immunity, Energy, Digestion) but no dedicated landing pages for paid search or social campaigns. Building a 'Best Organic Tea for Sleep' landing page anchored to the Organic Sleep Tea (when restocked) and sampler will improve paid traffic quality and lower CAC.
-**Primary change:** Build one need-state landing page per pillar (Sleep, Immunity, Energy, Digestion) with benefit copy, the relevant tea PDP CTA, and a sampler upsell, optimised for 'organic [condition] tea' search terms.
-**Primary KPI:** Paid traffic conversion rate / CAC
-**Decision rule:** Ship if landing page conversion rate exceeds the current collection page rate by ≥15% in a 4-week paid test.
-**Expected lift:** +15-25%
-**Confidence:** 68%
-
-### exp-c5c636779ef2 - Add a post-purchase reorder prompt and ritual-building email sequence
-
-**Pillar:** Retention
-**Affected surface:** Cart
-**URL:** https://zenrojas.com/cart
-**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
-**Hypothesis:** With a 2-year shelf life and a 6-month freshness window once opened (per FAQ), tea buyers have a predictable reorder window. A post-purchase email sequence at day 25 ('Running low? Reorder your blend') with a one-click reorder link will recover lapsed buyers before they switch brands.
-**Primary change:** Build a 3-email post-purchase sequence (day 7 ritual tips, day 20 'how's your tea?', day 25 reorder prompt with 10% loyalty discount) triggered from first purchase.
-**Primary KPI:** 30/60-day repeat purchase rate
-**Decision rule:** Ship if 60-day repeat purchase rate lifts ≥5pp vs. non-email cohort.
-**Expected lift:** +15-30%
-**Confidence:** 72%
-
-### exp-39b98bb6a6f8 - Fix mobile page speed to reduce bounce on tea PDPs
+### exp-a6d2449fae99 - Enhance Mobile Page Speed for Better Conversion
 
 **Pillar:** Performance
-**Affected surface:** Homepage
+**Affected surface:** homepage
 **URL:** https://zenrojas.com
 **Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
-**Hypothesis:** A mobile Lighthouse score of 59/100 creates meaningful friction for the social and paid audiences most likely to discover Zen Rojas on mobile. Improving to ≥75 (via image format optimisation — the store uses .heic files — and deferring non-critical scripts) will reduce bounce and increase PDP engagement.
-**Primary change:** Convert all .heic product images to WebP/AVIF, lazy-load below-fold images, and defer third-party chat/review scripts.
-**Primary KPI:** Mobile bounce rate / mobile session-to-cart rate
-**Decision rule:** Ship if mobile Lighthouse score reaches ≥75 and mobile bounce rate drops ≥5pp.
-**Expected lift:** +6-12%
-**Confidence:** 76%
+**Hypothesis:** Improving mobile page speed will reduce bounce rates and increase conversion rates by providing a smoother user experience.
+**Primary change:** Optimize images and scripts to improve mobile page speed.
+**Primary KPI:** Conversion Rate
+**Decision rule:** If mobile conversion rate increases by 5% within 2 months, continue optimizing other pages.
+**Expected lift:** +5-8%
+**Confidence:** 75%
 
-### exp-89bb3b054e7f - Add structured data (Product JSON-LD) to tea PDPs to unlock Google rich results
+### exp-d0f2e843c277 - Fix SSL Certificate to Build Trust
+
+**Pillar:** Performance
+**Affected surface:** homepage
+**URL:** https://zenrojas.com
+**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
+**Hypothesis:** Fixing the SSL certificate will increase customer trust and reduce cart abandonment rates.
+**Primary change:** Resolve SSL certificate issues to ensure secure transactions.
+**Primary KPI:** Cart Abandonment Rate
+**Decision rule:** If cart abandonment decreases by 10% within 1 month, maintain SSL monitoring.
+**Expected lift:** -10-15%
+**Confidence:** 90%
+
+### exp-ee8de4af1c2e - Create a Dedicated Landing Page for Best Sellers
 
 **Pillar:** Acquisition
-**Affected surface:** Product Page — Tea Bags
+**Affected surface:** collection
+**URL:** https://zenrojas.com/collections/best-sellers
+**Evidence:** `runs/zenrojas-com/screenshots/collection_collections-best-sellers.png`
+**Hypothesis:** A dedicated landing page for best sellers will attract new customers by showcasing popular products and driving targeted traffic.
+**Primary change:** Design a best sellers landing page with targeted SEO keywords.
+**Primary KPI:** New Customer Acquisition
+**Decision rule:** If traffic to the best sellers page increases by 20% in 3 months, expand SEO efforts to other collections.
+**Expected lift:** +15-20%
+**Confidence:** 85%
+
+### exp-dfeca9cf3957 - Highlight Free Shipping Threshold on Product Pages
+
+**Pillar:** Conversion
+**Affected surface:** product
 **URL:** https://zenrojas.com/products/tea-bags
 **Evidence:** `runs/zenrojas-com/screenshots/product_products-tea-bags.png`
-**Hypothesis:** Without Product JSON-LD (name, price, availability, review aggregate), Zen Rojas cannot appear in Google's rich product results for high-intent queries like 'organic sleep tea'. Adding schema to all in-stock tea PDPs will improve organic click-through rate from search.
-**Primary change:** Add Product JSON-LD schema (name, price, availability, brand, aggregateRating) to all tea PDPs via Shopify theme or a schema app.
-**Primary KPI:** Organic search CTR on tea PDPs
-**Decision rule:** Ship if Google Search Console shows rich result impressions within 30 days of indexing and CTR improves ≥10% vs. pre-implementation baseline.
-**Expected lift:** +8-15%
-**Confidence:** 71%
+**Hypothesis:** Highlighting the free shipping threshold on product pages will encourage customers to add more items to their cart to qualify for free shipping, thus increasing conversion rates.
+**Primary change:** Add a banner on product pages indicating the free shipping threshold.
+**Primary KPI:** Conversion Rate
+**Decision rule:** If conversion rate increases by 5% within 2 months, keep the banner permanently.
+**Expected lift:** +5-7%
+**Confidence:** 80%
+
+### exp-e9e1f05a033b - Promote Veteran-Owned and Family Operated Story
+
+**Pillar:** Acquisition
+**Affected surface:** content
+**URL:** https://zenrojas.com/pages/faqs
+**Evidence:** `runs/zenrojas-com/screenshots/content_pages-faqs.png`
+**Hypothesis:** Promoting the veteran-owned and family-operated story will resonate with customers and increase brand loyalty, attracting new customers who value these attributes.
+**Primary change:** Feature the brand story prominently on the homepage and marketing materials.
+**Primary KPI:** Brand Engagement
+**Decision rule:** If brand engagement metrics increase by 10% in 3 months, continue highlighting the story in campaigns.
+**Expected lift:** +10-12%
+**Confidence:** 85%
+
+### exp-a9871abcc76a - Address Sold Out Products to Improve Inventory Management
+
+**Pillar:** Conversion
+**Affected surface:** product
+**URL:** https://zenrojas.com/products/tea-seeper
+**Evidence:** `runs/zenrojas-com/screenshots/product_products-tea-seeper.png`
+**Hypothesis:** Addressing sold-out products by improving inventory management will reduce customer frustration and improve conversion rates.
+**Primary change:** Implement a back-in-stock notification system for sold-out products.
+**Primary KPI:** Conversion Rate
+**Decision rule:** If conversion rate for previously sold-out products increases by 5% within 2 months, expand the system to all products.
+**Expected lift:** +5-8%
+**Confidence:** 75%
+
+### exp-e56bb6f3fd8d - Add JSON-LD for Better SEO
+
+**Pillar:** Performance
+**Affected surface:** homepage
+**URL:** https://zenrojas.com
+**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
+**Hypothesis:** Adding JSON-LD structured data will improve search engine visibility and drive more organic traffic to the site.
+**Primary change:** Implement JSON-LD structured data on the homepage.
+**Primary KPI:** Organic Traffic
+**Decision rule:** If organic traffic increases by 10% within 3 months, apply JSON-LD to other key pages.
+**Expected lift:** +10-15%
+**Confidence:** 80%
+
+### exp-e64dc445bed8 - Introduce a Loyalty Program to Encourage Repeat Purchases
+
+**Pillar:** Retention
+**Affected surface:** homepage
+**URL:** https://zenrojas.com
+**Evidence:** `runs/zenrojas-com/screenshots/homepage_home.png`
+**Hypothesis:** A loyalty program will incentivize repeat purchases by rewarding customers for their continued patronage.
+**Primary change:** Launch a points-based loyalty program for repeat customers.
+**Primary KPI:** Repeat Purchase Rate
+**Decision rule:** If repeat purchase rate increases by 10% within 6 months, expand the program with more rewards.
+**Expected lift:** +10-15%
+**Confidence:** 85%
 
 ## Competitor analysis
 

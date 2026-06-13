@@ -31,7 +31,8 @@ def corpus_index(manifest: list[dict]) -> dict[str, str]:
 
 
 def _norm(text: str) -> str:
-    return " ".join(text.lower().split())
+    # strip punctuation so a real quote grounds despite separator drift (| vs newline vs -)
+    return " ".join(re.sub(r"[^a-z0-9]+", " ", text.lower()).split())
 
 
 def quote_grounded(detail: str, corpus: str) -> bool:
