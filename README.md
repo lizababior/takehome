@@ -1,96 +1,58 @@
-# Qosmic — founding engineer take-home
+# Qosmic audit harness
 
-Qosmic is trying to figure out what an engineering org looks like when most of the work is done by coding agents. A handful of humans steering. Maximum delegation, but reliable — no slop, no half-shipped features. We're hiring the first engineer to build the harness that makes this real.
+Point it at a Shopify storefront URL and it produces a CRO audit: an executive summary, 10 experiments spanning five pillars, a competitor table, and ~15 technical checks. Every claim is tied to a real artifact captured during the crawl, and a deterministic eval gate rejects reports that aren't.
 
-There are two harnesses we care about:
+```bash
+uv sync
+cp .env.example .env   # add ANTHROPIC_API_KEY, FIRECRAWL_API_KEY, PSI_API_KEY
 
-- The **internal coding-agent harness** that lets Claude Code / Codex / future agents ship product into our repo autonomously.
-- The **runtime harness** that turns any coding agent into Qosmic's runtime audit agent — the one that inspects Shopify storefronts and produces CRO audits for our merchants.
+uv run python -m harness.pipeline gingerpeople.com
+# → sample_output/gingerpeople-com_audit.json + .md
+```
 
-This assignment is about the second one, plus the eval system around it.
+## How it works
 
-Heads-up before you dive in: this is an ambitious 4 hours. That's deliberate — we want to see how you think when the scope is bigger than the time. There's no single right answer, and we've left a lot of decisions to you on purpose.
+An audit runs as a fixed pipeline. Each stage writes artifacts under `runs/<slug>/`, and the next stage only ever reasons over what's actually there.
 
----
+1. **Crawl** (`crawl.py`) — visit a representative set of surfaces (homepage, products, a collection, cart, key content) and capture screenshots, page markdown, and structured facts into a manifest of `Artifact`s.
+2. **Tech checks** (`techchecks.py`) — deterministic HTTP probes plus Lighthouse via PageSpeed Insights. Nothing is faked: a check that can't run is marked `Unmeasured` rather than guessed.
+3. **Competitors** (`competitors.py`) — discover real competitor brands via web search, each cited to its own domain.
+4. **Reason** (`reason.py`) — infer the commerce model from evidence and produce exactly 10 experiments, each citing an `artifact_id` plus a typed proof (quote, visual observation, or technical check). Behavior lives in `harness/prompts/reason.md`.
+5. **Repair** (`repair.py`) — re-anchor any experiment whose citation broke, and only re-ask the model if deterministic repair can't fix it.
+6. **Assemble** (`assemble.py`) — build the `AuditReport`, run `structural_violations()`, emit JSON + markdown.
 
-## The brief
+The structure is one source of truth: `schemas/contract.py`. The reasoning contract is shared between the headless pipeline and a coding agent driven by `AGENTS.md`.
 
-**Timebox:** ~4 hours total. Self-report time in `AGENT_LOG.md`. Hard ceiling 5.
+## The eval gate
 
-**What you're building:**
+The headline isn't the runtime — it's the loop around it. The gate (`evals/`) runs on every report, uses no LLM, and costs almost nothing:
 
-1. A **runtime harness** that, handed to any coding agent (Claude Code, Codex, anything else), makes that agent simulate being the Qosmic audit agent itself. Point it at a Shopify URL → audit report at the bar of `target_report.md`.
-2. An **eval system** around it + a plan for how that eval system becomes autonomous and self-learning over time.
+- **structural** — 10 experiments, all 5 pillars, every field present
+- **citations** — every evidence id points at a real crawled artifact
+- **proof** — each quote / screenshot / tech-check proof actually appears in what was crawled, not just that a file exists
+- **substance** — reports aren't degenerate or all-visual
 
-## The contract
+```bash
+uv run python -m evals.runner <slug> sample_output/<slug>_audit.json   # score one report
+uv run python -m evals.passk 3                                         # pass@3 across the dataset
+```
 
-**Input:** a single Shopify storefront URL. Nothing else — no manual data, no extra config.
+`pass@k` is how reliability gets talked about here instead of "it works." The roadmap to making this gate self-improving — a regression suite grown from real failures, a calibrated semantic judge, and a kappa-gated path to letting the eval change itself — is in `EVAL_LOOP.md`.
 
-**Output:** one audit report file (`.md` or `.html`) containing exactly:
+## Layout
 
-1. **Executive summary** — 2-3 paragraphs of prose. The highest-level read on what's costing the store sales right now.
-2. **10 proposed experiments** — each with: title + exp-id, pillar (Conversion / AOV / Retention / Acquisition / Performance), affected surface + URL, evidence (screenshot path or URL), hypothesis, primary change, primary KPI, decision rule, expected lift range, confidence %. The 10 should span all 5 pillars.
-3. **Competitor analysis** — a table comparing the store to 3-4 competitors on positioning, what they make easier, and patterns to adapt.
-4. **Technical checks** — a table of ~15 standard storefront checks (SSL, HTTPS redirect, sitemap, robots.txt, critical pages loading, meta tags, structured data, favicon, mobile-friendly, mobile + desktop page speed, broken links, image optimization, cookie/privacy, checkout reachable). Each with status (Pass / Warn / Fail) and a one-line detail.
+```
+harness/       crawl → tech → competitors → reason → repair → assemble
+  prompts/     reason.md, writing.md — shared reasoning contract
+evals/         deterministic gate + pass@k runner
+schemas/       contract.py — the AuditReport schema, single source of truth
+sample_output/ generated audits (gingerpeople, zenrojas, gymshark, paramountshop, kyliecosmetics)
+runs/<slug>/   per-audit working artifacts (manifest, screenshots, markdown, tech_checks.json)
+AGENTS.md      the same procedure, driven by a coding agent
+```
 
-Your harness has to produce this for any Shopify store, not just gingerpeople. See `target_report.md` for what each section should feel like.
+## Notes
 
-## How a Qosmic audit works, roughly
-
-Every audit goes through three phases:
-
-1. **Crawl** — visit the storefront and capture artifacts: screenshots and page contents from a representative set of surfaces (homepage, product pages, a collection or two, cart, key content pages like FAQ / Where To Buy / blog).
-2. **Reason** — over those artifacts, identify revenue leaks across five pillars (Conversion, AOV, Retention, Acquisition, Performance) and construct experiments with explicit hypotheses, evidence citations, and clear control/variant changes.
-3. **Write** — produce the structured report you see in `target_report.md`: executive summary (prose), 10 proposed experiments (canonical schema), competitor analysis, technical checks.
-
-A few quality bars that matter to us:
-
-- **Cite everything.** Every claim ties to a specific artifact — screenshot path or URL. No speculation.
-- **Diversify pillars.** Your 10 experiments should span Conversion / AOV / Retention / Acquisition / Performance — don't be all-Conversion.
-- **Generalize.** Your harness generalizes to other Shopify stores. We'll point it at storefronts it has never seen — don't bake gingerpeople-specific shortcuts in.
-
-How you architect the crawl, the reasoning, and the writing — single agent, subagents, custom skills, MCP tools, anything — is your call. The phases are the bar; the architecture is the test.
-
-## Provided in this repo
-
-- `target_report.md` — a production-quality Qosmic audit. Calibration anchor.
-- **Test URLs:**
-  - `gingerpeople.com` — calibration target. Your output should approach `target_report.md`'s bar.
-  - `zenrojas.com` — generalization target. We have an internal reference for this one; your harness has to produce a good audit for a store you haven't been calibrated against.
-
-## Part 1 (~2 hours): Runtime harness
-
-A coding agent plus your harness should be able to act as a Qosmic audit agent.
-
-Default recommendation: write skills (YAML frontmatter + progressive-disclosure bodies) for Claude Code or Codex, plus an entry-point context file (`CLAUDE.md` / `AGENTS.md`). The point of this default is fastest possible iteration on output quality, not a constraint. If you'd rather reach for LangChain / Playwright / paid APIs / a custom runtime — go for it. We're not testing infra plumbing; we're testing the audit agent your harness produces.
-
-Your harness must run end-to-end on both URLs. Ship outputs in `sample_output/` as either `.md` or `.html` — your call. Styling doesn't matter. The content, the reasoning that produced it, and whether your harness generalizes are what we read.
-
-## Part 2 (~2 hours): Eval system + autonomy plan ← weighted heavier
-
-Build the eval system. Shape, tools, methodology — your call. Generality required: your evals have to score audit reports for stores they've never seen, not just gingerpeople.
-
-In `EVAL_LOOP.md` (≤1 page), answer: **how does this eval system become autonomous and self-learning with minimal humans in the loop?** What does it look like 1–3 months out? How does it improve itself? Where do humans enter — and how do you keep that surface shrinking over time?
-
-This is the headline signal. A sharp self-improving eval loop on a thin runtime harness beats a beautiful runtime harness with static evals.
-
-## Deliverables
-
-- Runtime harness + eval system + `sample_output/`
-- `AGENT_LOG.md` — time per part, prompts you fed your agent, where the agent drove vs. where you took the wheel
-- `EVAL_LOOP.md` — how the eval system becomes autonomous + self-learning
-- `WORKFLOWS.md` (≤1 page) — how you actually use coding agents day-to-day. Tool stack, delegation patterns, custom skills / slash commands / MCP servers you've built, what you let agents drive vs. always take the wheel on. Not about this take-home — about how you work.
-- 3-5min Loom — walk through your harness and your eval loop; name one decision you'd reverse; name one dimension you didn't measure that you think matters
-
-**Submission:** either send over a zip containing your deliverables or create a GitHub repo, push your work, share the URL. Also include a Loom link with us by email (trustin@qosmic.ai). No fixed deadline — turn it around within a few days of starting.
-
----
-
-## A few things worth saying directly
-
-- **AI-agent use is expected — that's the role.** Show us how you use them; the `AGENT_LOG.md` and `WORKFLOWS.md` files are how we read it.
-- **Audit output format is markdown or HTML — your call.** Styling is irrelevant. We're reading the content, the reasoning that produced it, and whether your harness generalizes.
-- **We've intentionally left a lot of decisions to you.** The "right" answer is whatever you'd do. We're more interested in your taste than in you guessing what we'd want.
-- **The eval loop is the headline.** Better runtime is upside on top, not a substitute.
-
-Happy to answer any questions — ping us at trustin@qosmic.ai.
+- Final tech-check statuses are only `Pass` / `Warn` / `Fail`; internal `Unmeasured` maps to `Warn`.
+- No store-specific shortcuts — the same procedure runs on any storefront. The dataset in `evals/dataset.py` spans food, tea, apparel, entertainment, and beauty for exactly this reason.
+- Most of the reliability comes from rule-based code (enum-constrained output, deterministic re-anchoring) rather than prompt wording. See `AGENT_LOG.md` and `WORKFLOWS.md`.
