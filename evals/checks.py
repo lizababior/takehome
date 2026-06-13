@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from harness.grounding import quote_grounded
-from schemas import AuditReport, structural_violations
+from schemas import MIN_QUOTE_WORDS, AuditReport, structural_violations
 
 
 def _result(name: str, passed: bool, detail: str, failures: list[str] | None = None) -> dict:
@@ -53,7 +53,7 @@ def check_substance(report: AuditReport, index: dict, tech_checks: list[dict]) -
             fails.append(f"{e.exp_id}: primary_change too thin")
         if len(e.decision_rule.strip()) < 8:
             fails.append(f"{e.exp_id}: decision_rule too thin")
-        if e.proof.kind == "quote" and len(e.proof.detail.split()) < 4:
+        if e.proof.kind == "quote" and len(e.proof.detail.split()) < MIN_QUOTE_WORDS:
             fails.append(f"{e.exp_id}: quote proof too short to be evidence")
         key = " ".join(e.hypothesis.lower().split())
         if key in seen:

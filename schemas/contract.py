@@ -11,6 +11,7 @@ N_EXPERIMENTS = 10
 MIN_COMPETITORS = 3
 MIN_TECH_CHECKS = 15
 MAX_VISUAL_PROOFS = 4  # visual_observation is unverified without a vision judge; cap the reliance
+MIN_QUOTE_WORDS = 3  # a one or two word substring is not evidence
 LIFT_RE = re.compile(r"^[+-]?\d+(-\d+)?%$")
 
 

@@ -1,4 +1,5 @@
 from schemas.contract import (
+    MIN_QUOTE_WORDS,
     Artifact,
     AuditReport,
     CommerceModel,
@@ -14,6 +15,7 @@ from schemas.contract import (
 )
 
 __all__ = [
+    "MIN_QUOTE_WORDS",
     "AuditReport",
     "Artifact",
     "CommerceModel",

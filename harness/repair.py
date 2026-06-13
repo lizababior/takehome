@@ -10,6 +10,7 @@ from harness.evidence import build_evidence_pack
 from harness.grounding import quote_grounded, reanchor_quotes
 from harness.reason import experiment_object, normalize_experiments
 from llm import llm_structured
+from schemas import MIN_QUOTE_WORDS
 
 load_dotenv()
 RUNS = Path("runs")
@@ -35,6 +36,8 @@ def _tech_names(slug: str) -> set[str]:
 def _grounded(e: dict, index: dict, tech_names: set[str]) -> bool:
     proof = e["proof"]
     if proof["kind"] == "quote":
+        if len(proof["detail"].split()) < MIN_QUOTE_WORDS:
+            return False  # a one or two word quote is too thin; re-ask for real evidence
         return quote_grounded(proof["detail"], index.get(e["evidence"], ""))
     if proof["kind"] == "technical_check":
         return (proof.get("check") or "").lower() in tech_names
