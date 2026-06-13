@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 N_EXPERIMENTS = 10
 MIN_COMPETITORS = 3
 MIN_TECH_CHECKS = 15
+MAX_VISUAL_PROOFS = 4  # visual_observation is unverified without a vision judge; cap the reliance
 LIFT_RE = re.compile(r"^[+-]?\d+(-\d+)?%$")
 
 
@@ -107,7 +108,7 @@ class Competitor(BaseModel):
 class AuditReport(BaseModel):
     store: str
     commerce_model: CommerceModel
-    executive_summary: str
+    executive_summary: str = Field(min_length=1)
     experiments: list[Experiment]
     competitors: list[Competitor]
     tech_checks: list[TechCheck]
@@ -141,6 +142,10 @@ def structural_violations(report: AuditReport) -> list[str]:
     missing = [p.value for p in Pillar if p not in covered]
     if missing:
         out.append(f"missing pillars: {missing}")
+
+    visual = sum(1 for e in report.experiments if e.proof.kind == "visual_observation")
+    if visual > MAX_VISUAL_PROOFS:
+        out.append(f"too many visual_observation proofs ({visual} > {MAX_VISUAL_PROOFS})")
 
     ids = [e.exp_id for e in report.experiments]
     if len(set(ids)) != len(ids):

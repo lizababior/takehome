@@ -1,14 +1,11 @@
 from __future__ import annotations
 
+from harness.grounding import quote_grounded
 from schemas import AuditReport, structural_violations
 
 
 def _result(name: str, passed: bool, detail: str, failures: list[str] | None = None) -> dict:
     return {"name": name, "passed": passed, "detail": detail, "failures": failures or []}
-
-
-def _norm(text: str) -> str:
-    return " ".join(text.lower().split())
 
 
 def check_structural(report: AuditReport, index: dict, tech_checks: list[dict]) -> dict:
@@ -33,7 +30,7 @@ def check_proof(report: AuditReport, index: dict, tech_checks: list[dict]) -> di
         art = index.get(e.evidence, {})
         proof = e.proof
         if proof.kind == "quote":
-            if _norm(proof.detail) not in _norm(art.get("markdown", "")):
+            if not quote_grounded(proof.detail, art.get("markdown", "")):
                 fails.append(f"{e.exp_id}: quote not found in '{e.evidence}'")
         elif proof.kind == "technical_check":
             if (proof.check or "").lower() not in tech_names:
@@ -44,7 +41,29 @@ def check_proof(report: AuditReport, index: dict, tech_checks: list[dict]) -> di
     return _result("proof", not fails, f"{n - len(fails)}/{n} grounded", fails)
 
 
-DETERMINISTIC = [check_structural, check_citations, check_proof]
+def check_substance(report: AuditReport, index: dict, tech_checks: list[dict]) -> dict:
+    """Reject well-formed but degenerate content (placeholder strings, copy-paste hypotheses,
+    one-word quotes). A floor on substance, not a semantic score; that is the LLM judge's job."""
+    fails = []
+    seen: dict[str, str] = {}
+    for e in report.experiments:
+        if len(e.hypothesis.strip()) < 12:
+            fails.append(f"{e.exp_id}: hypothesis too thin")
+        if len(e.primary_change.strip()) < 8:
+            fails.append(f"{e.exp_id}: primary_change too thin")
+        if len(e.decision_rule.strip()) < 8:
+            fails.append(f"{e.exp_id}: decision_rule too thin")
+        if e.proof.kind == "quote" and len(e.proof.detail.split()) < 4:
+            fails.append(f"{e.exp_id}: quote proof too short to be evidence")
+        key = " ".join(e.hypothesis.lower().split())
+        if key in seen:
+            fails.append(f"{e.exp_id}: duplicate hypothesis of {seen[key]}")
+        else:
+            seen[key] = e.exp_id
+    return _result("substance", not fails, f"{len(fails)} thin findings", fails)
+
+
+DETERMINISTIC = [check_structural, check_citations, check_proof, check_substance]
 
 
 def run_gate(report: AuditReport, index: dict, tech_checks: list[dict]) -> dict:
