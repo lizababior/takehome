@@ -230,7 +230,10 @@ def run_tech_checks(slug: str, base: str) -> list[TechCheck]:
     base = base.rstrip("/")
     manifest_path = RUNS / slug / "manifest.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else []
-    html = _get(base).text
+    try:
+        html = _get(base).text
+    except Exception:
+        html = ""  # homepage unreachable: soup checks degrade rather than crashing the run
     soup = BeautifulSoup(html, "html.parser")
     lh = _psi(base, "mobile")
     lh_desktop = _psi(base, "desktop")

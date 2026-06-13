@@ -35,7 +35,7 @@ def render(r: AuditReport, artifacts: dict) -> str:
     ]
     for e in r.experiments:
         art = artifacts.get(e.evidence, {})
-        evidence = art.get("screenshot_path") or art.get("url") or e.evidence
+        evidence = art.get("screenshot_path") or art.get("url") or "(evidence missing)"
         lines += [
             f"### {e.exp_id} - {e.title}",
             "",

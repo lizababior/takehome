@@ -39,7 +39,7 @@ ROLE_QUERIES = {
 
 
 def store_slug(url: str) -> str:
-    host = urllib.parse.urlparse(_norm(url)).netloc
+    host = urllib.parse.urlparse(_norm(url)).netloc.removeprefix("www.")
     return re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-") or "store"
 
 
@@ -109,25 +109,33 @@ def crawl_store(url: str) -> list[Artifact]:
     job = fc.batch_scrape(
         [u for _, u in surfaces], formats=formats, only_main_content=True, max_concurrency=8
     )
-    docs = getattr(job, "data", job)
+    docs = getattr(job, "data", job) or []
 
     artifacts = []
-    for (role, surface_url), doc in zip(surfaces, docs):
+    for idx, (role, surface_url) in enumerate(surfaces):
         aid = f"{role}_{_page_slug(surface_url)}"
+        doc = docs[idx] if idx < len(docs) else None
+        if not doc:  # partial firecrawl failure: record the surface honestly, do not drop it
+            artifacts.append(Artifact(artifact_id=aid, role=role, url=surface_url))
+            continue
+        markdown = getattr(doc, "markdown", None)
         md_path = None
-        if doc.markdown:
+        if markdown:
             md_path = out / "pages" / f"{aid}.md"
-            md_path.write_text(doc.markdown)
-        shot_path = _save_screenshot(doc.screenshot, out / "screenshots" / f"{aid}.png")
+            md_path.write_text(markdown)
+        shot_path = _save_screenshot(
+            getattr(doc, "screenshot", None), out / "screenshots" / f"{aid}.png"
+        )
+        metadata = getattr(doc, "metadata", None)
         artifacts.append(
             Artifact(
                 artifact_id=aid,
                 role=role,
                 url=surface_url,
-                status_code=doc.metadata.status_code if doc.metadata else None,
+                status_code=metadata.status_code if metadata else None,
                 screenshot_path=str(shot_path) if shot_path else None,
                 markdown_path=str(md_path) if md_path else None,
-                extracted_facts=doc.json or {},
+                extracted_facts=getattr(doc, "json", None) or {},
             )
         )
 
